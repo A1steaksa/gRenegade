@@ -178,12 +178,14 @@ end
 --- @param cload ChunkLoadInstance
 --- @return boolean
 function INSTANCE:Load( cload )
+    local ids = STATIC.ChunkIds
+
 	while cload:OpenChunk() do
 		local id = cload:CurChunkId()
 
-		if id == STATIC.ChunkIds.CHUNKID_PARENT then
+		if id == ids.CHUNKID_PARENT then
 			definitionClass.Instance.Load( self, cload )
-		elseif id == STATIC.ChunkIds.CHUNKID_VARIABLESHUNKID_VARIABLES then
+        elseif id == ids.CHUNKID_VARIABLES then
 			self:LoadVariables( cload )
 		else
 			section.Print( "Unhandled chunk ID ", id )
@@ -264,35 +266,40 @@ function INSTANCE:LoadVariables( cload )
 	--- @type { EntryIndex: integer }
 	local indices = { EntryIndex = 0 }
 
+	local ids = STATIC.VarIds
+
 	while cload:OpenMicroChunk() do
+		local didRead = false
+
 		-- "Read the type and team information"
-		chunkIOClass.ReadMicroChunk( cload, STATIC.VarIds.VARID_TEAM, fundamentalDataTypeEnum.Int, self, "Team" )
-		chunkIOClass.ReadMicroChunk( cload, STATIC.VarIds.VARID_BEACON_DEFINITION, fundamentalDataTypeEnum.Int, self, "BeaconDefinitionId" )
-		chunkIOClass.ReadMicroChunk( cload, STATIC.VarIds.VARID_BEACON_NAME, fundamentalDataTypeEnum.Int, self, "BeaconNameId" )
-		chunkIOClass.ReadMicroChunk( cload, STATIC.VarIds.VARID_BEACON_COST, fundamentalDataTypeEnum.Int, self, "BeaconCost" )
-		chunkIOClass.ReadMicroChunkWWString( cload, STATIC.VarIds.VARID_TEXTURE_NAME, self, "BeaconTextureName" )
-		chunkIOClass.ReadMicroChunk( cload, STATIC.VarIds.VARID_SUPPLY_NAME, fundamentalDataTypeEnum.Int, self, "SupplyNameId" )
-		chunkIOClass.ReadMicroChunkWWString( cload, STATIC.VarIds.VARID_SUPPLY_TEXTURE_NAME, self, "SupplyTextureName" )
+		didRead = didRead or chunkIOClass.ReadMicroChunk(         cload, ids.VARID_TEAM,                fundamentalDataTypeEnum.UInt32, self, "Team"               )
+		didRead = didRead or chunkIOClass.ReadMicroChunk(         cload, ids.VARID_BEACON_DEFINITION,   fundamentalDataTypeEnum.Int,    self, "BeaconDefinitionId" )
+		didRead = didRead or chunkIOClass.ReadMicroChunk(         cload, ids.VARID_BEACON_NAME,         fundamentalDataTypeEnum.Int,    self, "BeaconNameId"       )
+		didRead = didRead or chunkIOClass.ReadMicroChunk(         cload, ids.VARID_BEACON_COST,         fundamentalDataTypeEnum.Int,    self, "BeaconCost"         )
+		didRead = didRead or chunkIOClass.ReadMicroChunkWWString( cload, ids.VARID_BEACON_TEXTURE_NAME,                                 self, "BeaconTextureName"  )
+		didRead = didRead or chunkIOClass.ReadMicroChunk(         cload, ids.VARID_SUPPLY_NAME,         fundamentalDataTypeEnum.Int,    self, "SupplyNameId"       )
+		didRead = didRead or chunkIOClass.ReadMicroChunkWWString( cload, ids.VARID_SUPPLY_TEXTURE_NAME,                                 self, "SupplyTextureName"  )
 
 		-- "Read the current list entry"
-		chunkIOClass.ReadMicroChunk( cload, STATIC.VarIds.VARID_INDEX, fundamentalDataTypeEnum.Int, indices, "EntryIndex" )
+		didRead = didRead or chunkIOClass.ReadMicroChunk( cload, ids.VARID_INDEX, fundamentalDataTypeEnum.Int, indices, "EntryIndex" )
 
-		local id = cload:CurMicroChunkId()
-
-		if id == STATIC.VarIds.VARID_DEFINITION then
-			if indices.EntryIndex >= 0 and indices.EntryIndex < STATIC.MAX_ENTRIES then
-				chunkIOClass.LoadMicroChunk( cload, fundamentalDataTypeEnum.Int, self.DefinitionList, indices.EntryIndex )
+		if not didRead then
+			local id = cload:CurMicroChunkId()
+			if id == ids.VARID_DEFINITION then
+				if indices.EntryIndex >= 0 and indices.EntryIndex < STATIC.MAX_ENTRIES then
+					chunkIOClass.LoadMicroChunk( cload, fundamentalDataTypeEnum.Int, self.DefinitionList, indices.EntryIndex )
+				end
+			elseif id == ids.VARID_NAME then
+				if indices.EntryIndex >= 0 and indices.EntryIndex < STATIC.MAX_ENTRIES then
+					chunkIOClass.LoadMicroChunk( cload, fundamentalDataTypeEnum.Int, self.NameList, indices.EntryIndex )
+				end
+			elseif id == ids.VARID_TEXTURE_NAME then
+				if indices.EntryIndex >= 0 and indices.EntryIndex < STATIC.MAX_ENTRIES then
+					chunkIOClass.LoadMicroChunkWWString( cload, self.TextureList, indices.EntryIndex )
+				end
+			else
+				section.Warn( "Unhandled micro chunk ", id )
 			end
-		elseif id == STATIC.VarIds.VARID_NAME then
-			if indices.EntryIndex >= 0 and indices.EntryIndex < STATIC.MAX_ENTRIES then
-				chunkIOClass.LoadMicroChunk( cload, fundamentalDataTypeEnum.Int, self.NameList, indices.EntryIndex )
-			end
-		elseif STATIC.VarIds.VARID_TEXTURE_NAME then
-			if indices.EntryIndex >= 0 and indices.EntryIndex < STATIC.MAX_ENTRIES then
-				chunkIOClass.LoadMicroChunkWWString( cload, self.TextureList, indices.EntryIndex )
-			end
-		else
-			section.Warn( "Unhandled micro chunk ", id )
 		end
 
 		cload:CloseMicroChunk()
