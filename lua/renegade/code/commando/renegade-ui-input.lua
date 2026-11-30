@@ -66,8 +66,8 @@ end
 --- @return Vector
 function INSTANCE:GetMousePos()
     local mouseX, mouseY = input.GetCursorPos()
-    -- Omitted scroll wheel position
-    self.MousePos = Vector( mouseX, mouseY, 0 )
+    local scrollWheelPos = input.GetAnalogValue( ANALOG_MOUSE_WHEEL )
+    self.MousePos = Vector( mouseX, mouseY, scrollWheelPos )
 
     return self.MousePos
 end
