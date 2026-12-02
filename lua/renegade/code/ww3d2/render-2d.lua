@@ -173,8 +173,10 @@ function INSTANCE:Render()
 
         mesh.Begin( self.Mesh, MATERIAL_TRIANGLES, triCount )
 
+        local vertex = Vector()
+
         for i = 1, #self.Vertices do
-            local vertex = self.Vertices[i]
+            vertex:Set( self.Vertices[i] )
             local uv     = self.Uvs[i]
             local color  = self.Colors[i]
 
