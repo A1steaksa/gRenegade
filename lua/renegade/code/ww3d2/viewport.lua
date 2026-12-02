@@ -83,7 +83,7 @@ function INSTANCE:Renegade_Viewport( ... )
         typecheck.AssertArgType( INSTANCE.Class, 2, max, "Vector" )
 
         self.Min = min
-        self.max = max
+        self.Max = max
         return
     end
 
