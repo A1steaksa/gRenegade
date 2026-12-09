@@ -581,9 +581,9 @@ function INSTANCE:ResetFirstPersonOffsetTweak()
     typecheck.NotImplementedError( "ResetFirstPersonOffsetTweak" )
 end
 
---- @param mode SnapshotMode
+--- @param mode boolean
 function INSTANCE:SetSnapshotMode( mode )
-    self._SnapshotMode = mode
+    self._SnapshotMode = mode and snapshotEnum.ON or snapshotEnum.OFF
 end
 
 --- @return boolean
