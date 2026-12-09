@@ -67,13 +67,13 @@ end
 
 
 --- @class DialogControlInstance
---- @field Title string
+--- @field Title string?
 --- @field ToolTipText string
 --- @field Rect RectInstance
 --- @field ClientRect RectInstance
 --- @field Style integer
 --- @field Id integer
---- @field Parent DialogBaseInstance
+--- @field Parent DialogBaseInstance?
 --- @field _HasFocus boolean
 --- @field _IsDirty boolean
 --- @field _WantsFocus boolean
@@ -220,7 +220,7 @@ end
 		return self.Id
 	end
 
-	--- @param title string
+	--- @param title string?
 	function INSTANCE:SetText( title )
 		self.Title = title
 		self:SetDirty()
@@ -266,12 +266,12 @@ end
 
 --[[ Parent Access ]] do
 
-	--- @return DialogBaseInstance
+	--- @return DialogBaseInstance?
 	function INSTANCE:PeekParent()
 		return self.Parent
 	end
 
-	--- @param parent DialogBaseInstance
+	--- @param parent DialogBaseInstance?
 	function INSTANCE:SetParent( parent )
 		self.Parent = parent
 	end
@@ -532,7 +532,8 @@ function INSTANCE:OnSetFocus()
 	self._HasFocus = true
 end
 
-function INSTANCE:OnKillFocus()
+--- @param dialogControl DialogControlInstance?
+function INSTANCE:OnKillFocus( dialogControl )
 	self._HasFocus = false
 end
 
