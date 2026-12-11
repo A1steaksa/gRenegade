@@ -300,3 +300,70 @@ function LIB.Print( ... )
 
     LIB.PrivatePrint( ... )
 end
+
+--- @param tbl table
+--- @param layersToPrint integer? [Default: `3`]
+function LIB.PrintTable( tbl, layersToPrint )
+    local isFirstLayer = false
+    if layersToPrint == nil then
+        layersToPrint = 3
+        isFirstLayer = true
+    end
+
+    if not LIB.IsEnabled then return end
+    if LIB.HasHitMaxDepth() then return end
+    if LIB.SectionLabelFilter then
+        if #LIB.SectionStack == 0 then
+            return
+        end
+    end
+
+    local keys = table.GetKeys( tbl )
+    table.sort( keys )
+
+    local longestKeyLength = 0
+    for _, key in pairs( keys ) do
+        longestKeyLength = math.max( longestKeyLength, tostring( key ):len() )
+    end
+
+    if isFirstLayer then
+        LIB.PrivatePrint( table, " = {" )
+        LIB.SectionStack[#LIB.SectionStack + 1] = ( "table " .. layersToPrint )
+    end
+
+    for _, key in ipairs( keys ) do
+        local value = tbl[key]
+
+        local spaceCountAfterKey = ( longestKeyLength - tostring( key ):len() )
+        local spacesAfterKey = string.rep( " ", spaceCountAfterKey )
+
+        if istable( value ) and layersToPrint > 0 then
+            -- Empty tables don't need to take up more than one line
+            if table.Count( value ) == 0 then
+                LIB.PrivatePrint( "[", key, "]", spacesAfterKey, " = ", tostring( value ) ," {}" )
+            else
+                LIB.PrivatePrint( "[", key, "]", spacesAfterKey, " = ", tostring( value ) ," {" )
+                LIB.SectionStack[#LIB.SectionStack + 1] = ( "table " .. layersToPrint )
+
+                LIB.PrintTable( value, layersToPrint - 1 )
+
+                LIB.SectionStack[#LIB.SectionStack] = nil
+                LIB.PrivatePrint( "}" )
+            end
+        else
+            local valueToPrint = value
+
+            -- Surround strings with quotes
+            if isstring( value ) then
+                valueToPrint = "\"" .. valueToPrint .. "\""
+            end
+
+            LIB.PrivatePrint( "[", key, "]", spacesAfterKey ," = ", valueToPrint )
+        end
+    end
+
+    if isFirstLayer then
+        LIB.SectionStack[#LIB.SectionStack] = nil
+        LIB.PrivatePrint( "}" )
+    end
+end
