@@ -100,7 +100,7 @@ local isHotload = not table.IsEmpty( STATIC )
         -- Omitted code here
 
         -- "Deactivate the menu system"
-        -- gameModeManagerClass.Find( "Menu" ):Deactivate()
+        gameModeManagerClass.Find( "Menu" ):Deactivate()
 
         -- "Active the combat system"
         combat:Activate()
