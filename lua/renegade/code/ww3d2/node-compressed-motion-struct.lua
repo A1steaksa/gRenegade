@@ -50,16 +50,16 @@ INSTANCE.IsNodeCompressedMotionStruct = true
 end
 
 --- @class TimeCodedMotion
---- @field X TimeCodedMotionChannelInstance
---- @field Y TimeCodedMotionChannelInstance
---- @field Z TimeCodedMotionChannelInstance
---- @field Q TimeCodedMotionChannelInstance
+--- @field X TimeCodedMotionChannelInstance?
+--- @field Y TimeCodedMotionChannelInstance?
+--- @field Z TimeCodedMotionChannelInstance?
+--- @field Q TimeCodedMotionChannelInstance?
 
 --- @class AdaptiveDeltaMotion
---- @field X AdaptiveDeltaMotionChannelInstance
---- @field Y AdaptiveDeltaMotionChannelInstance
---- @field Z AdaptiveDeltaMotionChannelInstance
---- @field Q AdaptiveDeltaMotionChannelInstance
+--- @field X AdaptiveDeltaMotionChannelInstance?
+--- @field Y AdaptiveDeltaMotionChannelInstance?
+--- @field Z AdaptiveDeltaMotionChannelInstance?
+--- @field Q AdaptiveDeltaMotionChannelInstance?
 
 --- @class VectorDeltaMotion
 --- @field X integer?
@@ -75,13 +75,30 @@ end
 --- @field Visibility TimeCodedBitChannelInstance
 
 function INSTANCE:Renegade_NodeCompressedMotionStruct()
-    self.Visibility = nil
+    self.Flavor = 0
+
+    self.TimeCoded = {
+        X = nil,
+        Y = nil,
+        Z = nil,
+        Q = nil,
+    }
+
+    self.AdaptiveDelta = {
+        X = nil,
+        Y = nil,
+        Z = nil,
+        Q = nil,
+    }
+
     self.VectorDelta = {
         X = nil,
         Y = nil,
         Z = nil,
         Q = nil,
     }
+
+    self.Visibility = nil
 end
 
 function INSTANCE:_Renegade_NodeCompressedMotionStruct()
