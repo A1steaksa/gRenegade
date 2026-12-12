@@ -940,6 +940,11 @@ function INSTANCE:UpdateMouseState()
         end
     end
 
+    -- Don't process input if the main menu or console are open
+    if gui.IsGameUIVisible() or gui.IsConsoleVisible() then
+        return
+    end
+
     -- "Get the cursor's position"
     local cursorPos = dialogManagerClass.GetMousePos()
     local screenPos = Vector( cursorPos.x, cursorPos.y )
