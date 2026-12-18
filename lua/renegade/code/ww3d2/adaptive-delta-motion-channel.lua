@@ -86,7 +86,9 @@ function INSTANCE:GetVector()
 	typecheck.NotImplementedError()
 end
 
-function INSTANCE:GetQuatVector()
+--- @param frame number
+--- @return QuaternionInstance
+function INSTANCE:GetQuatVector( frame )
 	typecheck.NotImplementedError()
 end
 
