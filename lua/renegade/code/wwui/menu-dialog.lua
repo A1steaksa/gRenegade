@@ -67,6 +67,10 @@ INSTANCE.IsMenuDialog = true
 
     typecheck.RegisterType( "MenuDialogInstance", STATIC.IsMenuDialog )
 
+	function STATIC.StaticConstructor()
+		STATIC.MenuStack = {}
+	end
+
 	function STATIC.Initialize()
 		STATIC.BackDrop = menuBackDropClass.New()
 	end
@@ -98,7 +102,7 @@ function INSTANCE:Renegade_MenuDialog( resourceId )
 	dialogBaseClass.Instance.Renegade_DialogBase( self, resourceId )
 
 	-- "Add ourselves to the global stack of menus"
-	STATIC.MenuStack[#STATIC.MenuStack+1] = self
+	STATIC.MenuStack[#STATIC.MenuStack + 1] = self
 end
 
 function INSTANCE:_Renegade_MenuDialog()
