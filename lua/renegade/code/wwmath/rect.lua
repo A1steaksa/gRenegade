@@ -18,6 +18,20 @@ INSTANCE.Static = STATIC
 INSTANCE.IsRect = true
 
 
+-- #region Exported Enums
+-- #endregion
+
+-- #region Imports
+
+	--- @type DeserializeLib
+	local deserializeLib = CNC.Import( "sh_deserialize.lua" )
+-- #endregion
+
+-- #region Imported Enums
+
+	local fundamentalDataTypeEnum = deserializeLib.FUNDAMENTAL_DATA_TYPE
+-- #endregion
+
 --[[ Static Functions and Variables ]] do
 
     --- Creates a new Rect
@@ -39,6 +53,17 @@ INSTANCE.IsRect = true
     end
 
     typecheck.RegisterType( "RectInstance", STATIC.IsRect )
+
+    function STATIC.StaticConstructor()
+        deserializeLib.RegisterComplexDataType( "Rect",
+            {
+                { Name = "Left",    DataType = fundamentalDataTypeEnum.Float },
+                { Name = "Top",     DataType = fundamentalDataTypeEnum.Float },
+                { Name = "Right",   DataType = fundamentalDataTypeEnum.Float },
+                { Name = "Bottom",  DataType = fundamentalDataTypeEnum.Float },
+            }
+        )
+    end
 end
 
 --- @class RectInstance
