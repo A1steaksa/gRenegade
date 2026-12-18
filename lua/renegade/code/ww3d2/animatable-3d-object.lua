@@ -514,8 +514,39 @@ function INSTANCE:SetHTree( newHTree )
 	self.HTree = hTreeClass.New( newHTree )
 end
 
+--- "Returns the animation frame for the next render"
+--- @return number
 function INSTANCE:ComputeCurrentFrame()
-	typecheck.NotImplementedError()
+	local frame = 0
+
+	if self.CurrentMotionMode == motionModeEnum.SINGLE_ANIM then
+		frame = self.ModeAnimation.Frame
+
+		-- "Computer the current frame based on elapsed time."
+		if self.ModeAnimation.AnimationMode ~= renderObjectAnimationModeEnum.ANIM_MODE_MANUAL then
+			local syncTimeDifference = ( wW3dClass.GetSyncTime() - self.ModeAnimation.LastSyncTime )
+
+			frame = frame + ( self.ModeAnimation.Motion:GetFrameRate() * ( syncTimeDifference / 100 ) * 0.001 )
+
+			-- "Wrap the frame"
+			if self.ModeAnimation.AnimationMode == renderObjectAnimationModeEnum.ANIM_MODE_ONCE then
+				if frame >= self.ModeAnimation.Motion:GetNumFrames() - 1 then
+					frame = self.ModeAnimation.Motion:GetNumFrames() - 1
+				end
+			elseif self.ModeAnimation.AnimationMode == renderObjectAnimationModeEnum.ANIM_MODE_LOOP then
+				if frame >= self.ModeAnimation.Motion:GetNumFrames() - 1 then
+					frame = frame - self.ModeAnimation.Motion:GetNumFrames() - 1
+				end
+
+				-- "If it is still too far out, reset"
+				if frame >= self.ModeAnimation.Motion:GetNumFrames() - 1 then
+					frame = 0
+				end
+			end
+		end
+	end
+
+	return frame
 end
 
 function INSTANCE:UpdateSubObjectTransforms()
@@ -622,8 +653,18 @@ function INSTANCE:SetHierarchyValid( onOff )
 	self.IsTreeValid = onOff
 end
 
+--- "Progress anims for loop and once"
 function INSTANCE:SingleAnimationProgress()
-	typecheck.NotImplementedError()
+	-- "Update the current frame (only works in 'SINGLE_ANIM' mode!)"
+	if self.CurrentMotionMode == motionModeEnum.SINGLE_ANIM then
+		-- "Update the frame number and sync time"
+		self.ModeAnimation.PreviousFrame = self.ModeAnimation.Frame
+		self.ModeAnimation.Frame = self:ComputeCurrentFrame()
+		self.ModeAnimation.LastSyncTime = wW3dClass.GetSyncTime()
+
+		-- "Force the hierarchy to be recalculated"
+		self:SetHierarchyValid( false )
+	end
 end
 
 --- "Releases any anims being held by this object"
