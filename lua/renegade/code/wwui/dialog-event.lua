@@ -24,7 +24,7 @@ INSTANCE.IsDialogEvent = true
 
     local enumBuilder = enumBuilderClass.New()
 
-    --- @enum DialogEventID
+    --- @enum DialogEventId
     STATIC.DIALOG_EVENT_ID = {
         STARTED     = enumBuilder:Set( 1 ),
         DESTROYED   = enumBuilder:Next(),
@@ -46,7 +46,7 @@ INSTANCE.IsDialogEvent = true
     --- @class DialogEventClass
 
     --- Creates a new DialogEventInstance
-    --- @param event DialogEventID
+    --- @param event DialogEventId
     --- @param dialog DialogBaseInstance
     --- @return DialogEventInstance
     function STATIC.New( event, dialog )
@@ -67,15 +67,15 @@ end
 
 
 --- @class DialogEventInstance
---- @field Event DialogEventID
+--- @field Event DialogEventId
 --- @field Dialog DialogBaseInstance
 
---- @return DialogEventID
+--- @return DialogEventId
 function INSTANCE:GetEventID()
     return self.Event
 end
 
---- @param event DialogEventID
+--- @param event DialogEventId
 --- @param dialog DialogBaseInstance
 function INSTANCE:Renegade_DialogEvent( event, dialog )
     self.Event = event
