@@ -163,8 +163,8 @@ end
 
 ---@param pos Vector
 function INSTANCE:SetLocation( pos )
-    self.Location = pos
-    self.Cursor = pos
+    self.Location:Set( pos )
+    self.Cursor:Set( pos )
 end
 
 ---@param width number
