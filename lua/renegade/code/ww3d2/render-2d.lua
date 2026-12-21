@@ -135,6 +135,10 @@ function INSTANCE:Reset()
     self:UpdateBias()
 end
 
+function INSTANCE:SetDirty()
+    self.ShouldRebuildMesh = true
+end
+
 function INSTANCE:Render()
     if self.IsHidden then
         return
@@ -297,6 +301,11 @@ function INSTANCE:EnableTexturing( onOff )
     else
         self.Shader:SetTexturing( shaderClass.TEXTURING.Disable )
     end
+end
+
+--- @param shader ShaderInstance
+function INSTANCE:SetShader( shader )
+    self.Shader = shader
 end
 
 --- @return ShaderInstance
@@ -527,8 +536,36 @@ function INSTANCE:AddLine( ... )
     self:AddQuad( startPos - cornerOffset, startPos + cornerOffset, endPos - cornerOffset, endPos + cornerOffset, uv, color )
 end
 
+--- @overload fun( self, rect: RectInstance, width: number?, color: Color? )
+--- @overload fun( self, rect: RectInstance, width: number, uv: RectInstance, color: Color? )
 function INSTANCE:AddOutline( ... )
-    typecheck.NotImplementedError( "AddOutline" )
+    local args = { ... }
+    local argCount = select( "#", ... )
+
+    local rect  = args[1] --[[@as RectInstance]]
+    local width = args[2] --[[@as number]] or 1.0
+
+    local arg3 = args[3]
+
+    -- ( rect: RectInstance, width: number?, color: Color? )
+    if arg3 == nil or IsColor( arg3 ) then
+        local color = arg3 --[[@as Color]] or Color( 255, 255, 255, 255 )
+
+        self:AddOutline( rect, width, rectClass.New( 0, 0, 1, 1 ), color )
+
+    -- ( rect: RectInstance, width: number, uv: RectInstance, color: Color? )
+    else
+        typecheck.AssertArgType( INSTANCE.Class, 3, arg3, "RectInstance" )
+
+        local uv = arg3 --[[@as RectInstance]]
+        local color = args[4] --[[@as Color]] or Color( 255, 255, 255, 255 )
+
+        -- "Pretty straight forward, simply add the four side of the rectangle as lines."
+        self:AddLine( Vector( rect.Left,  rect.Bottom ), Vector( rect.Left,     rect.Top - 1 ), width, uv, color )
+        self:AddLine( Vector( rect.Left,  rect.Top    ), Vector( rect.Right,    rect.Top     ), width, uv, color )
+        self:AddLine( Vector( rect.Right, rect.Top    ), Vector( rect.Right,    rect.Bottom  ), width, uv, color )
+        self:AddLine( Vector( rect.Right, rect.Bottom ), Vector( rect.Left - 1, rect.Bottom  ), width, uv, color )
+    end
 end
 
 --- @param rect RectInstance
