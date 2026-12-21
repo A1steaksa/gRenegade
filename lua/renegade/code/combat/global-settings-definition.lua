@@ -213,7 +213,6 @@ function INSTANCE:Load( cload )
 		elseif id == ids.CHUNKID_DEF_VARIABLES then
 			while cload:OpenMicroChunk() do
 				chunkIOClass.ReadMicroChunk( cload, ids.MICROCHUNKID_DEF_DEATH_SOUND, 					fundamentalDataTypeEnum.Int, 	self, "DeathSoundId"                  )
-				chunkIOClass.ReadMicroChunk( cload, ids.MICROCHUNKID_DEF_DEATH_SOUND,					fundamentalDataTypeEnum.Int, 	self, "DeathSoundId"                  )
 				chunkIOClass.ReadMicroChunk( cload, ids.MICROCHUNKID_DEF_EVA_MO_SOUND,					fundamentalDataTypeEnum.Int, 	self, "EvaObjectivesSoundId"          )
 				chunkIOClass.ReadMicroChunk( cload, ids.MICROCHUNKID_DEF_HELP_TXT_SOUND,				fundamentalDataTypeEnum.Int, 	self, "HudHelpTextSoundId"            )
 				chunkIOClass.ReadMicroChunk( cload, ids.MICROCHUNKID_DEF_MAX_CONV_DIST,					fundamentalDataTypeEnum.Float, 	self, "MaxConversationDistance"       )
