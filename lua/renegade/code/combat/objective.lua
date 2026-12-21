@@ -26,7 +26,7 @@ INSTANCE.Static = STATIC
     local objectiveManagerClass = CNC.Import( "code/combat/objective-manager.lua" )
 
     --- @type GlobalSettingsClass
-    local globalSettingsClass = CNC.Import( "code/combat/global-settings.lua" )
+    local globalSettingsClass = CNC.Import( "code/combat/global-settings-definition.lua" )
 
     --- @type TranslateDbClass
     local translateDbClass = CNC.Import( "code/wwtranslatedb/translate-db.lua" )
