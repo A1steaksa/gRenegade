@@ -87,7 +87,7 @@ if not CLIENT then return end
     local render2dTextClass = CNC.Import( "code/ww3d2/render-2d-text.lua" )
 
     --- @type GlobalSettingsClass
-    local globalSettingsClass = CNC.Import( "code/combat/global-settings.lua" )
+    local globalSettingsClass = CNC.Import( "code/combat/global-settings-definition.lua" )
 
     --- @type StyleManagerClass
     local styleManagerClass = CNC.Import( "code/wwui/style-manager.lua" )
@@ -118,6 +118,9 @@ if not CLIENT then return end
 
     --- @type TranslateDbClass
     local translateDbClass = CNC.Import( "code/wwtranslatedb/translate-db.lua" )
+
+    --- @type HudGlobalSettingsDefinitionClass
+    local hudGlobalSettingsDefinitionClass = CNC.Import( "code/combat/hud-global-settings-definition.lua" )
 --#endregion
 
 
@@ -250,22 +253,25 @@ function STATIC.Init()
     for i = 0, table.Count( blipColorTypeEnum ) do
         STATIC.BlipColors[i] = Color( 255, 255, 255, 255 )
     end
+
+    local settings = hudGlobalSettingsDefinitionClass.GetInstance()
+
     -- Teams
-    STATIC.BlipColors[blipColorTypeEnum.Nod      ] = globalSettingsClass.Colors.Nod
-    STATIC.BlipColors[blipColorTypeEnum.GDI      ] = globalSettingsClass.Colors.GDI
-    STATIC.BlipColors[blipColorTypeEnum.Neutral  ] = globalSettingsClass.Colors.Neutral
-    STATIC.BlipColors[blipColorTypeEnum.Mutant   ] = globalSettingsClass.Colors.Mutant
-    STATIC.BlipColors[blipColorTypeEnum.Renegade ] = globalSettingsClass.Colors.Renegade
-    STATIC.BlipColors[blipColorTypeEnum.Combine  ] = globalSettingsClass.Colors.Combine
-    STATIC.BlipColors[blipColorTypeEnum.Rebels   ] = globalSettingsClass.Colors.Rebels
-    STATIC.BlipColors[blipColorTypeEnum.BlackMesa] = globalSettingsClass.Colors.BlackMesa
-    STATIC.BlipColors[blipColorTypeEnum.HECU     ] = globalSettingsClass.Colors.HECU
-    STATIC.BlipColors[blipColorTypeEnum.Aperture ] = globalSettingsClass.Colors.Aperture
+    STATIC.BlipColors[blipColorTypeEnum.Nod      ] = settings:GetNodColor()
+    STATIC.BlipColors[blipColorTypeEnum.GDI      ] = settings:GetGdiColor()
+    STATIC.BlipColors[blipColorTypeEnum.Neutral  ] = settings:GetNeutralColor()
+    STATIC.BlipColors[blipColorTypeEnum.Mutant   ] = settings:GetMutantColor()
+    STATIC.BlipColors[blipColorTypeEnum.Renegade ] = settings:GetRenegadeColor()
+    STATIC.BlipColors[blipColorTypeEnum.Combine  ] = settings:GetCombineColor()
+    STATIC.BlipColors[blipColorTypeEnum.Rebels   ] = settings:GetRebelColor()
+    STATIC.BlipColors[blipColorTypeEnum.BlackMesa] = settings:GetBlackMesaColor()
+    STATIC.BlipColors[blipColorTypeEnum.HECU     ] = settings:GetHecuColor()
+    STATIC.BlipColors[blipColorTypeEnum.Aperture ] = settings:GetApertureColor()
 
     -- Objectives
-    STATIC.BlipColors[blipColorTypeEnum.PrimaryObjective  ] = globalSettingsClass.Colors.PrimaryObjective
-    STATIC.BlipColors[blipColorTypeEnum.SecondaryObjective] = globalSettingsClass.Colors.SecondaryObjective
-    STATIC.BlipColors[blipColorTypeEnum.TertiaryObjective ] = globalSettingsClass.Colors.TertiaryObjective
+    STATIC.BlipColors[blipColorTypeEnum.PrimaryObjective  ] = settings:GetPrimaryObjectiveColor()
+    STATIC.BlipColors[blipColorTypeEnum.SecondaryObjective] = settings:GetSecondaryObjectiveColor()
+    STATIC.BlipColors[blipColorTypeEnum.TertiaryObjective ] = settings:GetTertiaryObjectiveColor()
 
     -- Blip UVs
     STATIC.BlipUv = {}
