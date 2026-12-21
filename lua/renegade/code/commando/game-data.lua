@@ -253,7 +253,51 @@ end
 
 --- @param isReloaded boolean
 function INSTANCE:ResetGame( isReloaded )
-    typecheck.NotImplementedError()
+
+	-- "Game_Reset is called on both C & S at the beginning of every game."
+	self.WinnerId = -1
+
+	self.IsIntermission = false
+
+	-- "
+	-- 12/11/01
+	-- This dialog flush was added to remove the purchase screen because it persists over reload.
+	-- "
+	-- 12/11/26
+	-- By complete coincidence, I'm porting this code 25 years to the day after it was originally written.
+	if gameModeManagerClass.Find( "Combat" ):IsActive() then
+		if gameModeManagerClass.Find( "Menu" ):IsActive() then
+			gameModeManagerClass.Find( "Menu" ):Deactivate()
+		else
+			dialogManagerClass.FlushDialogs()
+		end
+	end
+
+	-- if textDisplayGameModeClass.GetInstance() then
+	-- 	assert( textDisplayGameModeClass.GetInstance() ~= nil )
+	-- 	textDisplayGameModeClass.GetInstance():Flush()
+	-- end
+
+	if not gameTypeClass.IsMission() then
+		wWAudioClass.GetInstance():CreateInstantSound( "Game_Start", matrix3dClass.New( true ) )
+	end
+
+	-- if not gameTypeClass.IsMission() or not isReloaded then
+	-- 	playerManagerClass.ResetPlayers()
+	-- end
+
+	if self:IsTimeLimit() then
+		self:ResetTimeRemainingSeconds()
+
+		-- if SERVER then
+		-- 	local event = gameDataUpdateEventClass.New()
+		-- 	event:Init( -1 )
+		-- end
+	end
+
+	if SERVER then
+		STATIC.HostedGameNumber = STATIC.HostedGameNumber + 1
+	end
 end
 
 function INSTANCE:SwapTeamSides()
