@@ -196,9 +196,9 @@ function INSTANCE:Render()
     end
 
     if self.Mesh then
-
         local material = self.Material
-        if material then
+
+        if material ~= nil then
             render.SetMaterial( material )
         else
             render.SetMaterial( STATIC.ColorMaterial )
@@ -379,7 +379,7 @@ function INSTANCE:AddQuad( ... )
         else
             _rect  = firstArg
 
-            if secondArg then
+            if secondArg ~= nil then
                 typecheck.AssertArgType( INSTANCE.Class, 2, secondArg, "Color" )
                 --- @cast secondArg Color
                 color = secondArg
@@ -393,7 +393,7 @@ function INSTANCE:AddQuad( ... )
         typecheck.Error( INSTANCE.Class, "AddQuad", "an unknown error occurred" )
     end
 
-    if _rect then
+    if _rect ~= nil then
         self:InternalAddQuadVertices( _rect, false )
     else
         self:InternalAddQuadVertices( vertex0, vertex1, vertex2, vertex3, false )
@@ -763,7 +763,7 @@ function INSTANCE:InternalAddQuadHorizontalColors( leftColor, rightColor )
     self.Colors[#self.Colors + 1] = leftColor
     self.Colors[#self.Colors + 1] = rightColor
 end
-
+    
 --- Updates the biased coordinate offsets based on if ScreenUvBias is enabled
 --- @protected
 function INSTANCE:UpdateBias()
