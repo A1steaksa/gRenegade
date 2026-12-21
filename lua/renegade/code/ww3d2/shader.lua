@@ -30,7 +30,7 @@ INSTANCE.IsShader = true
         PrimaryGradient     = 10, -- Bit shift for primary gradient setting
         SecondaryGradient   = 13, -- Bit shift for secondary gradient setting
         SrcBlend            = 14, -- Bit shift for source blend setting
-        Materialing         = 16, -- Bit shift for materialing setting (1 bit)
+        Texturing         = 16, -- Bit shift for Texturing setting (1 bit)
         NPatchEnable        = 17, -- Bit shift for npatch enabling
         AlphaTest           = 18, -- Bit shift for alpha test setting
         CullMode            = 19, -- Bit shift for cullmode setting
@@ -157,12 +157,12 @@ INSTANCE.IsShader = true
     }
     local srcBlendFuncEnum = STATIC.SRC_BLEND_FUNC
 
-    --- @enum Materialing
-    STATIC.MATERIALING = {
-        Disable = 0, -- No materialing (treat fragment initial color as 1,1,1,1)
-        Enable  = 1, -- Enable materialing
+    --- @enum Texturing
+    STATIC.TEXTURING = {
+        Disable = 0, -- No Texturing (treat fragment initial color as 1,1,1,1)
+        Enable  = 1, -- Enable Texturing
     }
-    local materialingEnum = STATIC.MATERIALING
+    local TexturingEnum = STATIC.TEXTURING
 
     --- @enum StaticSortCategory
     STATIC.STATIC_SORT_CATEGORY = {
@@ -183,7 +183,7 @@ INSTANCE.IsShader = true
         PrimaryGradient     = bit.lshift( 7,  10 ),  -- Mask for primary gradient setting
         SecondaryGradient   = bit.lshift( 1,  13 ),  -- Mask for secondary gradient setting
         SrcBlend            = bit.lshift( 3,  14 ),  -- Mask for source blend setting
-        Materialing         = bit.lshift( 1,  16 ),  -- Mask for materialing setting
+        Texturing           = bit.lshift( 1,  16 ),  -- Mask for texturing setting
         NPatchEnable        = bit.lshift( 1,  17 ),  -- Mask for npatch enable
         AlphaTest           = bit.lshift( 1,  18 ),  -- Mask for alpha test enable
         CullMode            = bit.lshift( 1,  19 ),  -- Mask for cullmode setting
@@ -242,13 +242,13 @@ INSTANCE.IsShader = true
     --- @param fog FogFunc
     --- @param primaryGradient PrimaryGradient
     --- @param secondaryGradient SecondaryGradient
-    --- @param material Materialing
+    --- @param texture Texturing
     --- @param alphaTest AlphaTest
     --- @param cullMode CullMode
     --- @param postDetailColor integer
     --- @param postDetailAlpha integer
     --- @return integer
-    function STATIC.SHADE_CNST( depthCompare, depthMask, colorMask, sourceBlend, destinationBlend, fog, primaryGradient, secondaryGradient, material, alphaTest, cullMode, postDetailColor, postDetailAlpha )
+    function STATIC.SHADE_CNST( depthCompare, depthMask, colorMask, sourceBlend, destinationBlend, fog, primaryGradient, secondaryGradient, texture, alphaTest, cullMode, postDetailColor, postDetailAlpha )
         local shifts = shaderShiftConstantsEnum
         return bit.bor(
             bit.lshift( depthCompare,      shifts.DepthCompare        ),
@@ -259,7 +259,7 @@ INSTANCE.IsShader = true
             bit.lshift( primaryGradient,   shifts.PrimaryGradient     ),
             bit.lshift( secondaryGradient, shifts.SecondaryGradient   ),
             bit.lshift( sourceBlend,       shifts.SrcBlend            ),
-            bit.lshift( material,          shifts.Materialing         ),
+            bit.lshift( texture,           shifts.Texturing           ),
             bit.lshift( alphaTest,         shifts.AlphaTest           ),
             bit.lshift( cullMode,          shifts.CullMode            ),
             bit.lshift( postDetailColor,   shifts.PostDetailColorFunc ),
@@ -279,7 +279,7 @@ end
 --- @field PrimaryGradient PrimaryGradient
 --- @field SecondaryGradient SecondaryGradient
 --- @field SrcBlendFunc SrcBlendFunc
---- @field Materialing Materialing
+--- @field Texturing Texturing
 --- @field AlphaTest AlphaTest
 --- @field CullMode CullMode
 --- @field PostDetailColorFunc DetailAlphaFunc
@@ -376,7 +376,7 @@ function INSTANCE:Reset()
     self:SetPrimaryGradient( primaryGradientEnum.Modulate )
     self:SetSecondaryGradient( secondaryGradientEnum.Disable )
     self:SetSrcBlendFunc( srcBlendFuncEnum.One )
-    self:SetMaterialing( materialingEnum.Disable )
+    self:SetTexturing( TexturingEnum.Disable )
     self:SetAlphaTest( alphaTestEnum.Disable )
     self:SetCullMode( cullModeEnum.Enable )
     self:SetPostDetailColorFunc( detailColorFuncEnum.Disable )
@@ -446,9 +446,9 @@ end
         return bit.rshift( bit.band( self.ShaderBits, maskEnum.SrcBlend ), shaderShiftConstantsEnum.SrcBlend ) --[[@as SrcBlendFunc]]
     end
 
-    --- @return Materialing
-    function INSTANCE:GetMaterialing()
-        return bit.rshift( bit.band( self.ShaderBits, maskEnum.Materialing ), shaderShiftConstantsEnum.Materialing ) --[[@as Materialing]]
+    --- @return Texturing
+    function INSTANCE:GetTexturing()
+        return bit.rshift( bit.band( self.ShaderBits, maskEnum.Texturing ), shaderShiftConstantsEnum.Texturing ) --[[@as Texturing]]
     end
 
     --- @return NPatch
@@ -555,15 +555,27 @@ end
         )
     end
 
-    --- @param flag Materialing
-    function INSTANCE:SetMaterialing( flag )
-        self.Materialing = flag
+    --- @param flag Texturing
+    function INSTANCE:SetTexturing( flag )
+        self.Texturing = flag
 
         self.ShaderBits = bit.band( self.ShaderBits,
-            bit.bnot( maskEnum.Materialing )
+            bit.bnot( maskEnum.Texturing )
         )
         self.ShaderBits = bit.bor( self.ShaderBits,
-            bit.lshift( flag, shaderShiftConstantsEnum.Materialing )
+            bit.lshift( flag, shaderShiftConstantsEnum.Texturing )
+        )
+    end
+
+    --- @param flag Texturing
+    function INSTANCE:SetTexturing( flag )
+        self.Texturing = flag
+
+        self.ShaderBits = bit.band( self.ShaderBits,
+            bit.bnot( maskEnum.Texturing )
+        )
+        self.ShaderBits = bit.bor( self.ShaderBits,
+            bit.lshift( flag, shaderShiftConstantsEnum.Texturing )
         )
     end
 

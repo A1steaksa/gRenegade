@@ -83,7 +83,7 @@ INSTANCE.IsW3dUtility = true
 		shader:SetPrimaryGradient( struct.PriGradient )
 		shader:SetSecondaryGradient( struct.SecGradient )
 		shader:SetSrcBlendFunc( struct.SrcBlend )
-		shader:SetMaterialing( struct.Texturing )
+		shader:SetTexturing( struct.Texturing )
 		shader:SetAlphaTest( struct.AlphaTest )
 		shader:SetPostDetailColorFunc( struct.DetailColorFunc )
 		shader:SetPostDetailAlphaFunc( struct.DetailAlphaFunc )

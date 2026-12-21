@@ -38,7 +38,7 @@ INSTANCE.IsRender2d = true
     --- @field protected ScreenResolution RectInstance
 
     if CLIENT then
-        --- Material used for non-materialing renderers
+        --- Material used for non-texturing renderers
         STATIC.ColorMaterial = CreateMaterial( "Renegade_2dColorMaterial", "UnlitGeneric", {
             ["$basetexture"]    = "color/white",
             ["$model"]          = "1",
@@ -76,7 +76,7 @@ INSTANCE.IsRender2d = true
         shaderInstance:SetSrcBlendFunc( shaderClass.SRC_BLEND_FUNC.SrcAlpha )
         shaderInstance:SetFogFunc( shaderClass.FOG_FUNC.Disable )
         shaderInstance:SetPrimaryGradient( shaderClass.PRIMARY_GRADIENT.Modulate )
-        shaderInstance:SetMaterialing( shaderClass.MATERIALING.Enable )
+        shaderInstance:SetTexturing( shaderClass.TEXTURING.Enable )
 
         return shaderInstance
     end
@@ -96,7 +96,6 @@ INSTANCE.IsRender2d = true
         STATIC.ScreenResolution = nil
     end )
 end
-
 
 local math_remap = math.Remap
 
@@ -248,7 +247,22 @@ function INSTANCE:SetMaterial( material )
     self.Material = material
 end
 
---- Originally called `Peek_Texture`
+--- @param texture TextureInstance?
+function INSTANCE:SetTexture( texture )
+    if texture == nil then
+        self.Texture = nil
+        self.Material = nil
+    else
+        self.Texture = texture
+        self:SetMaterial( texture.SourceMaterial )
+    end
+end
+
+--- @returns TextureInstance
+function INSTANCE:PeekTexture()
+    return self.Texture
+end
+
 --- @returns IMaterial
 function INSTANCE:PeekMaterial()
     return self.Material
@@ -276,13 +290,12 @@ function INSTANCE:EnableAdditive( isAdditive )
     end
 end
 
---- Originally called `Enable_Texturing`
---- @param useMaterial boolean
-function INSTANCE:EnableMaterial( useMaterial )
-    if useMaterial then
-        self.Shader:SetMaterialing( shaderClass.MATERIALING.Enable )
+--- @param onOff boolean
+function INSTANCE:EnableTexturing( onOff )
+    if onOff then
+        self.Shader:SetTexturing( shaderClass.TEXTURING.Enable )
     else
-        self.Shader:SetMaterialing( shaderClass.MATERIALING.Disable )
+        self.Shader:SetTexturing( shaderClass.TEXTURING.Disable )
     end
 end
 
@@ -564,7 +577,8 @@ end
 --- @field protected CoordinateScale Vector
 --- @field protected CoordinateOffset Vector
 --- @field protected BiasedCoordinateOffset Vector
---- @field protected Material IMaterial? (Originally called "Texture") The material to be drawn on this renderer's faces
+--- @field protected Material IMaterial? The material to be drawn on this renderer's faces
+--- @field protected Texture TextureInstance?
 --- @field protected Shader ShaderInstance
 --- @field protected Vertices Vector[]
 --- @field protected Uvs Vector[]

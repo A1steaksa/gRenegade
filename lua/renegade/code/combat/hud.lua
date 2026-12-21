@@ -1075,7 +1075,7 @@ end
         STATIC.TargetTeamIconRenderer:SetCoordinateRange( render2dClass.GetScreenResolution() )
 
         STATIC.TargetBoxRenderer = render2dClass.New()
-        STATIC.TargetBoxRenderer:EnableMaterial( false )
+        STATIC.TargetBoxRenderer:EnableTexturing( false )
         STATIC.TargetBoxRenderer:SetCoordinateRange( render2dClass.GetScreenResolution() )
 
         local font = styleManagerClass.PeekFont( fontStyleEnum.IngameTxt )

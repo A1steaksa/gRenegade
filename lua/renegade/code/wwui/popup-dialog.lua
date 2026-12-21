@@ -129,8 +129,8 @@ function INSTANCE:BuildBackgroundRenderers()
     self.TextRenderer:Reset()
     self.BackgroundRenderer:Reset()
     self.BlackoutRenderer:Reset()
-    self.BackgroundRenderer:EnableMaterial( false )
-    self.BlackoutRenderer:EnableMaterial( false )
+    self.BackgroundRenderer:EnableTexturing( false )
+    self.BlackoutRenderer:EnableTexturing( false )
 
     local resolution = render2dClass.GetScreenResolution()
 

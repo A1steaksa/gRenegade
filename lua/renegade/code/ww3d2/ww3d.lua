@@ -79,7 +79,7 @@ STATIC.Class = "WW3DClass"
 	local fogFuncEnum = shaderClass.FOG_FUNC
 	local primaryGradientEnum = shaderClass.PRIMARY_GRADIENT
 	local secondaryGradientEnum = shaderClass.SECONDARY_GRADIENT
-	local materialingEnum = shaderClass.MATERIALING
+	local texturingEnum = shaderClass.TEXTURING
 	local alphaTestEnum = shaderClass.ALPHA_TEST
 	local cullModeEnum = shaderClass.CULL_MODE
 	local detailColorFuncEnum = shaderClass.DETAIL_COLOR_FUNC
@@ -143,7 +143,7 @@ STATIC.DEFAULT_DEBUG_SHADER_BITS = shaderClass.SHADE_CNST(
 	fogFuncEnum.Disable,
 	primaryGradientEnum.Modulate,
 	secondaryGradientEnum.Disable,
-	materialingEnum.Disable,
+	texturingEnum.Disable,
 	alphaTestEnum.Disable,
 	cullModeEnum.Enable,
 	detailColorFuncEnum.Disable,
@@ -159,7 +159,7 @@ STATIC.LIGHTMAP_DEBUG_SHADER_BITS = shaderClass.SHADE_CNST(
 	fogFuncEnum.Disable,
 	primaryGradientEnum.Disable,
 	secondaryGradientEnum.Disable,
-	materialingEnum.Enable,
+	texturingEnum.Enable,
 	alphaTestEnum.Disable,
 	cullModeEnum.Enable,
 	detailColorFuncEnum.Disable,
