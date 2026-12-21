@@ -20,36 +20,7 @@ STATIC.Instance = INSTANCE
 INSTANCE.Static = STATIC
 INSTANCE.IsCamera = true
 
-
---#region Imports
-
-    --- @type OBBoxClass
-    local oBBoxClass = CNC.Import( "code/wwmath/obbox.lua" )
-
-    --- @type CollisionMathClass
-    local collisionMathClass = CNC.Import( "code/wwmath/collision-math.lua" )
-
-    --- @type ViewportClass
-    local viewportClass = CNC.Import( "code/ww3d2/viewport.lua" )
-
-    --- @type FrustumClass
-    local frustumClass = CNC.Import( "code/wwmath/frustum.lua" )
-
-    --- @type Matrix3dClass
-    local matrix3dClass = CNC.Import( "code/wwmath/matrix3d.lua" )
-
-    --- @type WWMathClass
-    local wWMathClass = CNC.Import( "code/wwmath/wwmath.lua" )
-
-    --- @type Matrix4Class
-    local matrix4Class = CNC.Import( "code/wwmath/matrix4.lua" )
-
-    --- @type CameraBridgeClass
-    local cameraBridge = CNC.Import( "bridges/sh_camera.lua" )
---#endregion
-
-
---#region Enums
+--#region Exported Enums
 
     --- @enum ProjectionResultType
     STATIC.PROJECTION_RESULT_TYPE = {
@@ -66,6 +37,41 @@ INSTANCE.IsCamera = true
         ORTHO       = 1,
     }
     local projectionType = STATIC.PROJECTION_TYPE
+--#endregion
+
+
+--#region Imports
+
+	--- @type OBBoxClass
+	local oBBoxClass = CNC.Import( "code/wwmath/obbox.lua" )
+
+	--- @type CollisionMathClass
+	local collisionMathClass = CNC.Import( "code/wwmath/collision-math.lua" )
+
+	--- @type ViewportClass
+	local viewportClass = CNC.Import( "code/ww3d2/viewport.lua" )
+
+	--- @type FrustumClass
+	local frustumClass = CNC.Import( "code/wwmath/frustum.lua" )
+
+	--- @type Matrix3dClass
+	local matrix3dClass = CNC.Import( "code/wwmath/matrix3d.lua" )
+
+	--- @type WWMathClass
+	local wWMathClass = CNC.Import( "code/wwmath/wwmath.lua" )
+
+	--- @type Matrix4Class
+	local matrix4Class = CNC.Import( "code/wwmath/matrix4.lua" )
+
+	--- @type CameraBridgeClass
+	local cameraBridgeClass = CNC.Import( "bridges/sh_camera.lua" )
+
+	--- @type Render2dClass
+	local render2dClass = CNC.Import( "code/ww3d2/render-2d.lua" )
+--#endregion
+
+
+--#region Imported Enums
 --#endregion
 
 
@@ -295,6 +301,22 @@ end
 --- @return number nearPlaneDistance, number farPlaneDistance
 function INSTANCE:GetClipPlanes()
     return self.ZNear, self.ZFar
+end
+
+--- "Apply this camera's settings into d3d."
+function INSTANCE:Apply()
+    self:UpdateFrustum()
+
+    local screenRect = render2dClass.GetScreenResolution()
+    local width = screenRect:Width()
+    local height = screenRect:Height()
+
+    render.SetViewPort(
+        self.Viewport.Min.x * width,
+        self.Viewport.Min.x * height,
+        ( self.Viewport.Max.x - self.Viewport.Min.x ) * width,
+        ( self.Viewport.Max.y - self.Viewport.Min.y ) * height
+    )
 end
 
 --- @protected
