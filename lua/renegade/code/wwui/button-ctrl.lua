@@ -518,7 +518,8 @@ function INSTANCE:UpdatePulse( isMouseOver )
             value = 0.8 + ( value * 0.2 )
 
             -- "Convert this value into a grayscale color"
-            color = Color( value, value, value )
+            local scaledColor = value * 255
+            color = Color( scaledColor, scaledColor, scaledColor )
         else
             color = Color( 255, 255, 255 )
             self.PulseTime = PULSE_LENGTH
