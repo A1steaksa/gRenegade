@@ -267,9 +267,10 @@ end
         --- @param key any The key within this object to store the read data in or a table to store the data in
         --- @param subKey any? If the key is a table, the subkey is the key within that table to store data in
         function STATIC.LoadMicroChunkWWString( cload, storeTable, key, subKey )
-            local readByteCount, readByteString = cload:Read( cload:CurMicroChunkLength() )
+            local microChunkLength = cload:CurMicroChunkLength()
+            local readByteCount, readByteString = cload:Read( microChunkLength )
             if readByteCount == 0 then
-                section.Error( "Failed to read micro chunk string" )
+                section.Error( "Failed to read micro chunk string.  Expected to read ", microChunkLength, " bytes but got ", readByteCount, " bytes instead" )
             end
             --- @cast readByteString string
 
