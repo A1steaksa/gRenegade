@@ -53,11 +53,29 @@ STATIC.Class = "InitClass"
     --- @type Sound3dClass
     CNC.Import( "code/wwaudio/sound-pseudo-3d.lua" )
 
+    --- @type HudGlobalSettingsDefinitionClass
+    CNC.Import( "code/combat/hud-global-settings-definition.lua" )
+
+    --- @type GlobalSettingsDefinitionClass
+    CNC.Import( "code/combat/global-settings-definition.lua" )
+
     --- @type TeamPurchaseSettingsDefinitionClass
     CNC.Import( "code/combat/team-purchase-settings-definition.lua" )
 
     --- @type PurchaseSettingsDefinitionInstance
     CNC.Import( "code/combat/purchase-settings-definition.lua" )
+
+    --- @type TeamPurchaseSettingsDefinitionClass
+    CNC.Import( "code/combat/team-purchase-settings-definition.lua" )
+
+    --- @type TdbCategoryClass
+    CNC.Import( "code/wwtranslatedb/tdb-category.lua" )
+
+    --- @type TdbObjectClass
+    CNC.Import( "code/wwtranslatedb/tdb-object.lua" )
+
+    --- @type TranslateDbClass
+    CNC.Import( "code/wwtranslatedb/translate-db.lua" )
 end
 
 --#region Imports
@@ -106,11 +124,27 @@ end
 
 	--- @type FormatConverterLib
 	local formatConverterLib = CNC.Import( "code/ww3d2/format-converter.lua" )
+
+	--- @type TranslateDbClass
+	local translateDbClass = CNC.Import( "code/wwtranslatedb/translate-db.lua" )
+
+	--- @type FileClass
+	local fileClass = CNC.Import( "code/wwlib/file.lua" )
+
+	--- @type ChunkLoadClass
+	local chunkLoadClass = CNC.Import( "code/wwlib/chunk-load.lua" )
+
+	--- @type SaveLoadSystemClass
+	local saveLoadSystemClass = CNC.Import( "code/wwsaveload/save-load.lua" )
+
+	--- @type MenuGameModeClass2Class
+	local menuGameModeClass2Class = CNC.Import( "code/commando/menu-game-mode-class-2.lua" )
 --#endregion
 
 --#region Imported Enums
 
 	local wW3dErrorTypeEnum = wW3dErrorTypes.WW3D_ERROR_TYPE
+	local fileRightsEnum = fileClass.FILE_RIGHTS
 --#endregion
 
 
