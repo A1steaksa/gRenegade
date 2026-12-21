@@ -221,9 +221,8 @@ end
 
 				-- "Get the string from the object and return it to the caller"
 				str = translateObject:GetString()
-				section.Print( "Found object for id '", id, "': '", str, "'" )
 			else
-				section.Print( "Couldn't find object for id '", id, "'" )
+				section.Warn( "TranslateDb couldn't find object for id '", id, "'" )
 			end
 
 			return str

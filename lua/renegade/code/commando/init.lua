@@ -301,7 +301,23 @@ function STATIC.GameInit()
     -- wWSaveLoadClass.Init()
 
     -- "Load the strings table"
-    -- translateDbClass.Initialize()
+    section.Start( "Initializing TranslateDB" )
+    translateDbClass.Initialize()
+    local file = fileFactoryClass.TheFileFactory:GetFile( STRINGS_FILENAME )
+    section.Print( "Getting file '", STRINGS_FILENAME, "': ", file )
+    if file ~= nil then
+        file:Open( fileRightsEnum.READ ) -- "Open or the file"
+        if file:IsAvailable() then
+            section.Start( "File is available.  Starting Load" )
+
+            local cload = chunkLoadClass.New( file ) -- "Load the database"
+            saveLoadSystemClass.Load( cload )
+            section.End()
+        end
+        file:Close() -- "Close the file"
+        fileFactoryClass.TheFileFactory:ReturnFile( file )
+    end
+    section.End()
 
     -- "Initialize the input control system"
 
