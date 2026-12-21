@@ -515,11 +515,11 @@ function INSTANCE:AddLine( ... )
 
     -- ( startPos: Vector, endPos: Vector, width: number, uv: RectInstance, color: Color )
     if argCount == 5 then
-        typecheck.AssertArgType( INSTANCE.Class, 1, startPos, "Vector"       )
-        typecheck.AssertArgType( INSTANCE.Class, 2, endPos,   "Vector"       )
-        typecheck.AssertArgType( INSTANCE.Class, 3, width,    "number"       )
-        typecheck.AssertArgType( INSTANCE.Class, 4, uv,       "RectInstance" )
-        typecheck.AssertArgType( INSTANCE.Class, 5, color,    "Color"        )
+        typecheck.AssertArgType( INSTANCE.Class, 1, args[1], "Vector"       )
+        typecheck.AssertArgType( INSTANCE.Class, 2, args[2], "Vector"       )
+        typecheck.AssertArgType( INSTANCE.Class, 3, args[3], "number"       )
+        typecheck.AssertArgType( INSTANCE.Class, 4, args[4], "RectInstance" )
+        typecheck.AssertArgType( INSTANCE.Class, 5, args[5], "Color"        )
 
         startPos = args[1] --[[@as Vector]]
         endPos   = args[2] --[[@as Vector]]
