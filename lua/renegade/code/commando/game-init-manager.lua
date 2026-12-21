@@ -31,17 +31,17 @@ local isHotload = not table.IsEmpty( STATIC )
 
 --#region Imports
 
-    --- @type GameDataSinglePlayerClass
-    local gameDataSinglePlayerClass = CNC.Import( "code/commando/game-data-single-player.lua" )
+	--- @type GameDataSinglePlayerClass
+	local gameDataSinglePlayerClass = CNC.Import( "code/commando/game-data-single-player.lua" )
 
-    --- @type GameDataClass
-    local gameDataClass = CNC.Import( "code/commando/game-data.lua" )
+	--- @type GameDataClass
+	local gameDataClass = CNC.Import( "code/commando/game-data.lua" )
 
-    --- @type GameModeManagerClass
-    local gameModeManagerClass = CNC.Import( "code/commando/game-mode-manager.lua" )
+	--- @type GameModeManagerClass
+	local gameModeManagerClass = CNC.Import( "code/commando/game-mode-manager.lua" )
 
-    --- @type NetworkClass
-    local networkClass = CNC.Import( "code/commando/network.lua" )
+	--- @type NetworkClass
+	local networkClass = CNC.Import( "code/commando/network.lua" )
 --#endregion
 
 

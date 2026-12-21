@@ -57,17 +57,18 @@ local isHotload = not table.IsEmpty( STATIC )
 
 --#region Imports
 
-    --- @type IniClass
-    local iniClass = CNC.Import( "code/wwlib/ini.lua" )
+	--- @type IniClass
+	local iniClass = CNC.Import( "code/wwlib/ini.lua" )
 
-    --- @type Render2dClass
-    local render2dClass = CNC.Import( "code/ww3d2/render-2d.lua" )
+	--- @type Render2dClass
+	local render2dClass = CNC.Import( "code/ww3d2/render-2d.lua" )
 
-    --- @type FontsLib
-    local fontsLib = CNC.Import( "client/cl_fonts.lua" )
+	--- @type FontsLib
+	local fontsLib = CNC.Import( "client/cl_fonts.lua" )
 
-    --- @type FileFactoryClass
-    local fileFactoryClass = CNC.Import( "code/wwlib/file-factory.lua" )
+	--- @type FileFactoryClass
+	local fileFactoryClass = CNC.Import( "code/wwlib/file-factory.lua" )
+--#region Imported Enums
 --#endregion
 
 

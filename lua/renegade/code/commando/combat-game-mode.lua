@@ -27,45 +27,54 @@ INSTANCE.IsCombatGameMode = true
 
 --#region Imports
 
-    --- @type GameModeClass
-    local gameModeClass = CNC.Import( "code/commando/game-mode.lua" )
+	--- @type GameModeClass
+	local gameModeClass = CNC.Import( "code/commando/game-mode.lua" )
 
-    --- @type GameTypeClass
-    local gameTypeClass = CNC.Import( "code/combat/game-type.lua" )
+	--- @type GameTypeClass
+	local gameTypeClass = CNC.Import( "code/combat/game-type.lua" )
 
-    --- @type GameModeManagerClass
-    local gameModeManagerClass = CNC.Import( "code/commando/game-mode-manager.lua" )
+	--- @type GameModeManagerClass
+	local gameModeManagerClass = CNC.Import( "code/commando/game-mode-manager.lua" )
 
-    --- @type LoadingScreenClass
-    local loadingScreenClass = CNC.Import( "code/commando/loading-screen.lua" )
+	--- @type LoadingScreenClass
+	local loadingScreenClass = CNC.Import( "code/commando/loading-screen.lua" )
 
-    --- @type CombatManagerClass
-    local combatManagerClass = CNC.Import( "code/combat/combat-manager.lua" )
+	--- @type CombatManagerClass
+	local combatManagerClass = CNC.Import( "code/combat/combat-manager.lua" )
 
-    --- @type GameDataClass
-    local gameDataClass = CNC.Import( "code/commando/game-data.lua" )
+	--- @type GameDataClass
+	local gameDataClass = CNC.Import( "code/commando/game-data.lua" )
 
-    --- @type RadarManagerClass
-    local radarManagerClass = CNC.Import( "code/combat/radar.lua" )
+	--- @type RadarManagerClass
+	local radarManagerClass = CNC.Import( "code/combat/radar.lua" )
 
-    --- @type RenegadeDialogManagerClass
-    local renegadeDialogManagerClass = CNC.Import( "code/commando/renegade-dialog-manager.lua" )
+	--- @type RenegadeDialogManagerClass
+	local renegadeDialogManagerClass = CNC.Import( "code/commando/renegade-dialog-manager.lua" )
 
-    --- @type WW3dClass
-    local wW3dClass = CNC.Import( "code/ww3d2/ww3d.lua" )
+	--- @type WW3dClass
+	local wW3dClass = CNC.Import( "code/ww3d2/ww3d.lua" )
 
-    --- @type NetworkObjectManagerClass
-    local networkObjectManagerClass = CNC.Import( "code/wwnet/network-object-manager.lua" )
+	--- @type NetworkObjectManagerClass
+	local networkObjectManagerClass = CNC.Import( "code/wwnet/network-object-manager.lua" )
 
-    --- @type SaveLoadSystemClass
-    local saveLoadSystemClass = CNC.Import( "code/wwsaveload/save-load.lua" )
+	--- @type SaveLoadSystemClass
+	local saveLoadSystemClass = CNC.Import( "code/wwsaveload/save-load.lua" )
+
+	--- @type TextureLoaderClass
+	local textureLoaderClass = CNC.Import( "code/ww3d2/texture-loader.lua" )
+
+	--- @type VehicleGameObjectClass
+	local vehicleGameObjectClass = CNC.Import( "code/combat/vehicle-game-object.lua" )
+
+	--- @type NetworkClass
+	local networkClass = CNC.Import( "code/commando/network.lua" )
 --#endregion
 
 
 --#region Imported Enums
 
-    local gameModeStateEnum = gameModeClass.GAME_MODE_STATE
-    local locationEnum = renegadeDialogManagerClass.LOCATION
+	local gameModeStateEnum = gameModeClass.GAME_MODE_STATE
+	local locationEnum = renegadeDialogManagerClass.LOCATION
 --#endregion
 
 

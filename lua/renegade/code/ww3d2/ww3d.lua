@@ -62,7 +62,6 @@ STATIC.Class = "WW3DClass"
 	--- @type ShaderClass
 	local shaderClass = CNC.Import( "code/ww3d2/shader.lua" )
 
-
 	--- @type TextureLoaderClass
 	local textureLoaderClass = CNC.Import( "code/ww3d2/texture-loader.lua" )
 --#endregion

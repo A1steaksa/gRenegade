@@ -20,91 +20,91 @@ INSTANCE.IsTexture = true
 
 --#region Exported Enums
 
-	--- @type EnumBuilderClass
-	local enumBuilderClass = CNC.Import( "sh_enum-builder.lua" )
+    --- @type EnumBuilderClass
+    local enumBuilderClass = CNC.Import( "sh_enum-builder.lua" )
 
-	local enumBuilder = enumBuilderClass.New()
+    local enumBuilder = enumBuilderClass.New()
 
-	--- @enum PoolType
-	STATIC.POOL_TYPE = {
-		POOL_DEFAULT   = enumBuilder:Set( 0 ),
+    --- @enum PoolType
+    STATIC.POOL_TYPE = {
+        POOL_DEFAULT   = enumBuilder:Set( 0 ),
         POOL_MANAGED   = enumBuilder:Next(),
         POOL_SYSTEMMEM = enumBuilder:Next(),
-	}
-	local poolTypeEnum = STATIC.POOL_TYPE
+    }
+    local poolTypeEnum = STATIC.POOL_TYPE
 
-	--- @enum FilterType
-	STATIC.FILTER_TYPE = {
-		FILTER_TYPE_NONE = enumBuilder:Set( 0 ),
+    --- @enum FilterType
+    STATIC.FILTER_TYPE = {
+        FILTER_TYPE_NONE = enumBuilder:Set( 0 ),
         FILTER_TYPE_FAST    = enumBuilder:Next(),
         FILTER_TYPE_BEST    = enumBuilder:Next(),
         FILTER_TYPE_DEFAULT = enumBuilder:Next(),
         FILTER_TYPE_COUNT   = enumBuilder:Next(),
-	}
-	local filterTypeEnum = STATIC.FILTER_TYPE
+    }
+    local filterTypeEnum = STATIC.FILTER_TYPE
 
-	--- @enum TextureFilterMode
-	STATIC.TEXTURE_FILTER_MODE = {
-		TEXTURE_FILTER_BILINEAR    = enumBuilder:Set( 0 ),
+    --- @enum TextureFilterMode
+    STATIC.TEXTURE_FILTER_MODE = {
+        TEXTURE_FILTER_BILINEAR    = enumBuilder:Set( 0 ),
         TEXTURE_FILTER_TRILINEAR   = enumBuilder:Next(),
         TEXTURE_FILTER_ANISOTROPIC = enumBuilder:Next(),
-	}
-	local textureFilterModeEnum = STATIC.TEXTURE_FILTER_MODE
+    }
+    local textureFilterModeEnum = STATIC.TEXTURE_FILTER_MODE
 
-	--- @enum TextureAddressMode
-	STATIC.TEXTURE_ADDRESS_MODE = {
-		TEXTURE_ADDRESS_REPEAT = enumBuilder:Set( 0 ),
+    --- @enum TextureAddressMode
+    STATIC.TEXTURE_ADDRESS_MODE = {
+        TEXTURE_ADDRESS_REPEAT = enumBuilder:Set( 0 ),
         TEXTURE_ADDRESS_CLAMP  = enumBuilder:Next()
-	}
-	local textureAddressModeEnum = STATIC.TEXTURE_ADDRESS_MODE
+    }
+    local textureAddressModeEnum = STATIC.TEXTURE_ADDRESS_MODE
 
-	--- @enum MipCountType
-	STATIC.MIP_COUNT_TYPE = {
-		MIP_LEVELS_ALL = enumBuilder:Set( 0 ), -- "Generate all mipmap levels down to 1x1 size"
-		MIP_LEVELS_1   = enumBuilder:Next(),
-		MIP_LEVELS_2   = enumBuilder:Next(),
-		MIP_LEVELS_3   = enumBuilder:Next(),
-		MIP_LEVELS_4   = enumBuilder:Next(),
-		MIP_LEVELS_5   = enumBuilder:Next(),
-		MIP_LEVELS_6   = enumBuilder:Next(),
-		MIP_LEVELS_7   = enumBuilder:Next(),
-		MIP_LEVELS_8   = enumBuilder:Next(),
-		MIP_LEVELS_10  = enumBuilder:Next(),
-		MIP_LEVELS_11  = enumBuilder:Next(),
-		MIP_LEVELS_12  = enumBuilder:Next(),
-		MIP_LEVELS_MAX = enumBuilder:Next(),
-	}
-	local mipCountTypeEnum = STATIC.MIP_COUNT_TYPE
+    --- @enum MipCountType
+    STATIC.MIP_COUNT_TYPE = {
+        MIP_LEVELS_ALL = enumBuilder:Set( 0 ), -- "Generate all mipmap levels down to 1x1 size"
+        MIP_LEVELS_1   = enumBuilder:Next(),
+        MIP_LEVELS_2   = enumBuilder:Next(),
+        MIP_LEVELS_3   = enumBuilder:Next(),
+        MIP_LEVELS_4   = enumBuilder:Next(),
+        MIP_LEVELS_5   = enumBuilder:Next(),
+        MIP_LEVELS_6   = enumBuilder:Next(),
+        MIP_LEVELS_7   = enumBuilder:Next(),
+        MIP_LEVELS_8   = enumBuilder:Next(),
+        MIP_LEVELS_10  = enumBuilder:Next(),
+        MIP_LEVELS_11  = enumBuilder:Next(),
+        MIP_LEVELS_12  = enumBuilder:Next(),
+        MIP_LEVELS_MAX = enumBuilder:Next(),
+    }
+    local mipCountTypeEnum = STATIC.MIP_COUNT_TYPE
 --#endregion
 
 --#region Imports
 
-	--- @type W3dFileIds
-	local w3dFileIds = CNC.Import( "code/ww3d2/w3d-file.lua" )
+    --- @type W3dFileIds
+    local w3dFileIds = CNC.Import( "code/ww3d2/w3d-file.lua" )
 
-	--- @type Ww3dAssetManagerClass
-	local ww3dAssetManagerClass = CNC.Import( "code/ww3d2/ww3d-asset-manager.lua" )
+    --- @type Ww3dAssetManagerClass
+    local ww3dAssetManagerClass = CNC.Import( "code/ww3d2/ww3d-asset-manager.lua" )
 
-	--- @type WW3dFileFormatIds
-	local wW3dFileFormatIds = CNC.Import( "code/ww3d2/ww3d-format.lua" )
+    --- @type WW3dFileFormatIds
+    local wW3dFileFormatIds = CNC.Import( "code/ww3d2/ww3d-format.lua" )
 
-	--- @type WW3dClass
-	local wW3dClass = CNC.Import( "code/ww3d2/ww3d.lua" )
+    --- @type WW3dClass
+    local wW3dClass = CNC.Import( "code/ww3d2/ww3d.lua" )
 
-	--- @type TextUtils
-	local textUtils = CNC.Import( "sh_text-utils.lua" )
+    --- @type TextUtils
+    local textUtils = CNC.Import( "sh_text-utils.lua" )
 
-	--- @type DeserializeLib
-	local deserializeLib = CNC.Import( "sh_deserialize.lua" )
+    --- @type DeserializeLib
+    local deserializeLib = CNC.Import( "sh_deserialize.lua" )
 
-	--- @type TextureLoaderClass
-	local textureLoaderClass = CNC.Import( "code/ww3d2/texture-loader.lua" )
+    --- @type TextureLoaderClass
+    local textureLoaderClass = CNC.Import( "code/ww3d2/texture-loader.lua" )
 --#endregion
 
 --#region Imported Enums
 
-	local wW3dFormatEnum = wW3dFileFormatIds.WW3D_FORMAT
-	local fundamentalDataTypeEnum = deserializeLib.FUNDAMENTAL_DATA_TYPE
+    local wW3dFormatEnum = wW3dFileFormatIds.WW3D_FORMAT
+    local fundamentalDataTypeEnum = deserializeLib.FUNDAMENTAL_DATA_TYPE
 --#endregion
 
 --[[ Static Functions and Variables ]] do
