@@ -146,7 +146,8 @@ end
 --- @param dialog DialogBaseInstance
 --- @param controlId integer
 --- @param messageId integer
---- @param param any
+--- @param param integer
+--- @return boolean
 function STATIC.DefaultOnCommand( dialog, controlId, messageId, param )
     typecheck.NotImplementedError()
 end

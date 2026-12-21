@@ -80,7 +80,9 @@ function INSTANCE:GetPivot()
 	typecheck.NotImplementedError()
 end
 
-function INSTANCE:GetBit()
+--- "Lookup a bit in the bit channel"
+--- @param frame integer
+function INSTANCE:GetBit( frame )
 	typecheck.NotImplementedError()
 end
 

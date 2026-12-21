@@ -534,7 +534,7 @@ function INSTANCE:TempDisableAudio()
 	typecheck.NotImplementedError()
 end
 
-function INSTANCE:OnFrameUpdate()
+function INSTANCE:OnFrameUpdate( number )
 	typecheck.NotImplementedError()
 end
 

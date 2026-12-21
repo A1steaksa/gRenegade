@@ -374,8 +374,6 @@ end
 					newCategory:SetId( newId )
 				end
 
-				section.Print( "Adding category '", newCategory:GetName(), "'" )
-
 				-- "Add the new category to our list"
 				STATIC.CategoryList[#STATIC.CategoryList+1] = newCategory
 				returnValue = true

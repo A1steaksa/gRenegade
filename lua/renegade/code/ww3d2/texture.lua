@@ -114,8 +114,8 @@ INSTANCE.IsTexture = true
 	STATIC.UnusedTextureId = 0
 
     --- Creates a new TextureInstance
-	--- @overload fun( width: integer, height: integer, format: WW3dFormat, mipLevelCount: MipCountType?, pool: PoolType?, renderTarget: boolean? )
-	--- @overload fun( name: string, fullPath: string?, mipLevelCount: MipCountType?, textureFormat: WW3dFormat?, allowCompression: boolean? )
+    --- @overload fun( width: integer, height: integer, format: WW3dFormat, mipLevelCount: MipCountType?, pool: PoolType?, renderTarget: boolean? )
+    --- @overload fun( name: string, fullPath: string?, mipLevelCount: MipCountType?, textureFormat: WW3dFormat?, allowCompression: boolean? )
     --- @return TextureInstance
     function STATIC.New( ... )
         return robustclass.New( "Renegade_Texture", ... )

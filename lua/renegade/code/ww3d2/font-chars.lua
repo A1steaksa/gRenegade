@@ -23,7 +23,6 @@ INSTANCE.IsFontChars = true
     local fontsLib = CNC.Import( "client/cl_fonts.lua" )
 --#endregion
 
-
 --[[ Static Functions and Variables ]] do
 
     --- Creates a new FontCharsInstance

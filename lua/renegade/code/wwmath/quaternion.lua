@@ -46,7 +46,10 @@ INSTANCE.IsQuaternion = true
     local SQRT2 = 1.41421356
 
     --- Creates a new QuaternionInstance
-    --- @vararg any
+    --- @overload fun(): QuaternionInstance
+    --- @overload fun( init: boolean ): QuaternionInstance
+    --- @overload fun( axis: Vector, angle: number ): QuaternionInstance
+    --- @overload fun( a: number, b: number, c: number, d: number ): QuaternionInstance
     --- @return QuaternionInstance
     function STATIC.New( ... )
         return robustclass.New( "Renegade_Quaternion", ... )

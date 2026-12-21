@@ -1,4 +1,4 @@
--- Replaces the default values in code/combat/global-settings.lua
+-- Replaces the default values in code/combat/global-settings-definition.lua
 -- This is emulating the behavior of loading .ddb files
 -- Values were manually copied out of LevelEdit via `Presets>Global Settings>HUD>HUD`
 

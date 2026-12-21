@@ -925,7 +925,7 @@ function STATIC.StaticConstructor()
             --- @class W3dTimeCodedAnimChannelStruct
             --- @field NumTimeCodes integer "Number of time coded entries"
             --- @field Pivot integer "Pivot affected by this channel"
-            --- @field VectorLength "Length of each vector in this channel"
+            --- @field VectorLength integer "Length of each vector in this channel"
             --- @field Flags integer "Channel type."
             --- @field Data integer[] "Will be (NumTimeCodes * ( ( VectorLength * sizeof(uint32) ) + sizeof(uint32) ) )"
             deserializeLib.RegisterComplexDataType( "W3dTimeCodedAnimChannelStruct", {

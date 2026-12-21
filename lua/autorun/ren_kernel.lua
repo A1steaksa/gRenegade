@@ -77,7 +77,7 @@ end
     include( "renegade/sh_entity-loader.lua" )
     include( "renegade/sh_sound.lua" )
 
-    -- Manually run some files that add to existing metatables
+    -- Manually run some files that add to existing metatables but won't be explicitly imported by anything
     include( "renegade/code/wwmath/vector3.lua" )
 
     -- Debug Files
