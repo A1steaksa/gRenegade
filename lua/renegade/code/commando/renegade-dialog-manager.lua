@@ -33,26 +33,48 @@ local isHotload = not table.IsEmpty( STATIC )
         LOC_SPLASH_OUT          = enumBuilder:Next(),
     }
     local locationEnum = STATIC.LOCATION
+
+    --- @enum MessageBoxButtonId
+    STATIC.MESSAGE_BOX_BUTTON_ID = {
+        IDOK		= 1,
+        IDCANCEL	= 2,
+        IDABORT		= 3,
+        IDRETRY		= 4,
+        IDIGNORE	= 5,
+        IDYES		= 6,
+        IDNO		= 7,
+        IDCLOSE		= 8,
+        IDHELP		= 9,
+        IDTRYAGAIN	= 10,
+        IDCONTINUE	= 11,
+        IDTIMEOUT	= 32000,
+    }
+    local messageBoxButtonIdEnum = STATIC.MESSAGE_BOX_BUTTON_ID
 --#endregion
 
 
 --#region Imports
 
-    --- @type RenegadeUIInputClass
-    local renegadeUIInputClass = CNC.Import( "code/commando/renegade-ui-input.lua" )
+	--- @type RenegadeUIInputClass
+	local renegadeUIInputClass = CNC.Import( "code/commando/renegade-ui-input.lua" )
 
-    --- @type DialogManagerClass
-    local dialogManagerClass = CNC.Import( "code/wwui/dialog-manager.lua" )
+	--- @type DialogManagerClass
+	local dialogManagerClass = CNC.Import( "code/wwui/dialog-manager.lua" )
 
-    --- @type DialogBaseClass
-    local dialogBaseClass = CNC.Import( "code/wwui/dialog-base.lua" )
+	--- @type DialogBaseClass
+	local dialogBaseClass = CNC.Import( "code/wwui/dialog-base.lua" )
 
-    --- @type DialogResourceClass
-    local dialogResourcesClass = CNC.Import( "code/commando/dialog-resource.lua" )
+	--- @type DialogResourceClass
+	local dialogResourceClass = CNC.Import( "code/commando/dialog-resource.lua" )
 
-    --- @type DialogFactoryClass
-    local dialogFactoryClass = CNC.Import( "code/wwui/dialog-factory.lua" )
+	--- @type DialogFactoryClass
+	local dialogFactoryClass = CNC.Import( "code/wwui/dialog-factory.lua" )
 
+	--- @type PopupDialogClass
+	local popupDialogClass = CNC.Import( "code/wwui/popup-dialog.lua" )
+
+	--- @type CommandoResourceClass
+	local commandoResourceClass = CNC.Import( "code/commando/resource.lua" )
 --#endregion
 
 
