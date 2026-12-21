@@ -88,11 +88,20 @@ end
 --- @field NodeMotion NodeCompressedMotionInstance[]
 
 function INSTANCE:Renegade_HCompressedAnimation()
-	typecheck.NotImplementedError()
+	hAnimationClass.Instance.Renegade_HAnimation( self )
+
+	self.NumFrames = 0
+	self.NumNodes = 0
+	self.Flavor = 0
+	self.FrameRate = 0
+	self.NodeMotion = nil
+
+	self.Name = ""
+	self.HierarchyName = ""
 end
 
 function INSTANCE:_Renegade_HCompressedAnimation()
-	typecheck.NotImplementedError()
+	self:Free()
 end
 
 --- "Loads hierarchy animation from a file"
@@ -258,28 +267,142 @@ end
 --- @param pivotIndex integer
 --- @param frame number
 function INSTANCE:GetTranslation( translation, pivotIndex, frame )
-	typecheck.NotImplementedError()
+	local motion = self.NodeMotion[pivotIndex]
+
+	translation:SetUnpacked( 0, 0, 0 )
+
+	local temp = Vector( 0, 0, 0 )
+	if self.Flavor == animationFlavorEnum.ANIM_FLAVOR_TIMECODED then
+		if motion.TimeCoded.X then
+			motion.TimeCoded.X:GetVector( frame, temp )
+			translation[1] = temp[1]
+		end
+
+		if motion.TimeCoded.Y then
+			motion.TimeCoded.Y:GetVector( frame, temp )
+			translation[2] = temp[2]
+		end
+
+		if motion.TimeCoded.Z then
+			motion.TimeCoded.Z:GetVector( frame, temp )
+			translation[3] = temp[3]
+		end
+	elseif self.Flavor == animationFlavorEnum.ANIM_FLAVOR_ADAPTIVE_DELTA then
+		if motion.AdaptiveDelta.X then
+			motion.AdaptiveDelta.X:GetVector( frame, temp )
+			translation[1] = temp[1]
+		end
+
+		if motion.AdaptiveDelta.Y then
+			motion.AdaptiveDelta.Y:GetVector( frame, temp )
+			translation[2] = temp[2]
+		end
+
+		if motion.AdaptiveDelta.Z then
+			motion.AdaptiveDelta.Z:GetVector( frame, temp )
+			translation[3] = temp[3]
+		end
+	else
+		assert( false ) -- "Unknown flavor"
+	end
 end
 
 --- @param pivotIndex integer
 --- @param frame number
 --- @return QuaternionInstance
 function INSTANCE:GetOrientation( pivotIndex, frame )
-	typecheck.NotImplementedError()
+	--- @type QuaternionInstance
+	local quaternion
+
+	if self.Flavor == animationFlavorEnum.ANIM_FLAVOR_TIMECODED then
+		if self.NodeMotion[pivotIndex].TimeCoded.Q then
+			quaternion = self.NodeMotion[pivotIndex].TimeCoded.Q:GetQuatVector( frame )
+		else
+			quaternion = quaternionClass.New()
+			quaternion:MakeIdentity()
+		end
+	elseif self.Flavor == animationFlavorEnum.ANIM_FLAVOR_ADAPTIVE_DELTA then
+		if self.NodeMotion[pivotIndex].AdaptiveDelta.Q then
+			quaternion = self.NodeMotion[pivotIndex].AdaptiveDelta.Q:GetQuatVector( frame )
+		else
+			quaternion = quaternionClass.New()
+			quaternion:MakeIdentity()
+		end
+	else
+		assert( false ) -- "Unknown flavor"
+	end
+
+
+	return quaternion
 end
 
 --- @param pivotIndex integer
 --- @param frame number
 --- @return Matrix3dInstance
 function INSTANCE:GetTransform( pivotIndex, frame )
-	typecheck.NotImplementedError()
+	local motion = self.NodeMotion[pivotIndex]
+
+	local matrix
+
+	if self.Flavor == animationFlavorEnum.ANIM_FLAVOR_TIMECODED then
+		if self.NodeMotion[pivotIndex].TimeCoded.Q then
+			local quaternion = self.NodeMotion[pivotIndex].TimeCoded.Q:GetQuatVector( frame )
+			matrix = quaternionClass.BuildMatrix3d( quaternion )
+		else
+			matrix = matrix3dClass.New()
+			matrix:MakeIdentity()
+		end
+
+		if motion.TimeCoded.X then
+			motion.TimeCoded.X:GetVector( frame, matrix.Row[1][4] )
+		end
+
+		if motion.TimeCoded.Y then
+			motion.TimeCoded.Y:GetVector( frame, matrix.Row[2][4] )
+		end
+
+		if motion.TimeCoded.Z then
+			motion.TimeCoded.Z:GetVector( frame, matrix.Row[3][4] )
+		end
+	elseif self.Flavor == animationFlavorEnum.ANIM_FLAVOR_ADAPTIVE_DELTA then
+		if self.NodeMotion[pivotIndex].AdaptiveDelta.Q then
+			local quaternion = self.NodeMotion[pivotIndex].AdaptiveDelta.Q:GetQuatVector( frame )
+			matrix = quaternionClass.BuildMatrix3d( quaternion )
+		else
+			matrix = matrix3dClass.New()
+			matrix:MakeIdentity()
+		end
+
+		if motion.AdaptiveDelta.X then
+			motion.AdaptiveDelta.X:GetVector( frame, matrix.Row[1][4] )
+		end
+
+		if motion.AdaptiveDelta.Y then
+			motion.AdaptiveDelta.Y:GetVector( frame, matrix.Row[2][4] )
+		end
+
+		if motion.AdaptiveDelta.Z then
+			motion.AdaptiveDelta.Z:GetVector( frame, matrix.Row[3][4] )
+		end
+	else
+		assert( false ) -- "Unknown flavor"
+	end
+
+	return matrix
 end
 
+--- "Return visibility state for given pivot/frame"
 --- @param pivotIndex integer
 --- @param frame number
 --- @return boolean
 function INSTANCE:GetVisibility( pivotIndex, frame )
-	typecheck.NotImplementedError()
+
+	if self.NodeMotion[pivotIndex].Visibility ~= nil then
+		return self.NodeMotion[pivotIndex].Visibility:GetBit( frame ) == 1
+	end
+
+	-- "Default to always visible..."
+	return 1
 end
 
 --- @param pivotIndex integer
@@ -324,7 +447,9 @@ function INSTANCE:HasVisibility( pivotIndex )
 end
 
 function INSTANCE:Free()
-	typecheck.NotImplementedError()
+	if self.NodeMotion ~= nil then
+		self.NodeMotion = nil
+	end
 end
 
 --- "Reads in a single channel of motion"
