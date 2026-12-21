@@ -192,18 +192,19 @@ function INSTANCE:Renegade_ButtonControl()
     self.PulseTime = 0
 
     self.TextRenderer = render2dSentenceClass.New()
+    self.GlowRenderer = render2dSentenceClass.New()
 
     -- "Set the font for the text renderer"
     styleManagerClass.AssignFont( self.TextRenderer, fontStyleEnum.Controls )
     styleManagerClass.AssignFont( self.GlowRenderer, fontStyleEnum.Controls )
 
     self.ButtonRenderers = {}
+    self.ButtonRenderers[0] = render2dClass.New()
     self.ButtonRenderers[1] = render2dClass.New()
-    self.ButtonRenderers[2] = render2dClass.New()
 
     -- Configure the renderers
+    styleManagerClass.ConfigureRenderer( self.ButtonRenderers[0] )
     styleManagerClass.ConfigureRenderer( self.ButtonRenderers[1] )
-    styleManagerClass.ConfigureRenderer( self.ButtonRenderers[2] )
 end
 
 function INSTANCE:_Renegade_ButtonControl()
@@ -257,14 +258,14 @@ end
 function INSTANCE:SetBitmap( textureUpName, textureDownName )
     -- "Configure the up bitmap"
     local textureUp = ww3dAssetManagerClass.GetInstance():GetTexture( textureUpName, mipCountTypeEnum.MIP_LEVELS_1 )
-    self.ButtonRenderers[1]:SetTexture( textureUp )
+    self.ButtonRenderers[0]:SetTexture( textureUp )
 
     -- "Configure the down bitmap"
     if textureDownName ~= nil and #textureDownName ~= 0 then
         local textureDown = ww3dAssetManagerClass.GetInstance():GetTexture( textureDownName, mipCountTypeEnum.MIP_LEVELS_1 )
-        self.ButtonRenderers[2]:SetTexture( textureDown )
+        self.ButtonRenderers[1]:SetTexture( textureDown )
     else
-        self.ButtonRenderers[2]:SetTexture( textureUp )
+        self.ButtonRenderers[1]:SetTexture( textureUp )
     end
 
     -- "Force the bitmap style on..."
@@ -358,20 +359,20 @@ function INSTANCE:CreateBitmapButton()
         color.b = 96
     end
 
+    self.ButtonRenderers[0]:Reset()
     self.ButtonRenderers[1]:Reset()
-    self.ButtonRenderers[2]:Reset()
+    self.ButtonRenderers[0]:AddQuad( self.Rect, color )
     self.ButtonRenderers[1]:AddQuad( self.Rect, color )
-    self.ButtonRenderers[2]:AddQuad( self.Rect, color )
 end
 
 function INSTANCE:CreateComponentButton()
+    self.ButtonRenderers[0]:Reset()
     self.ButtonRenderers[1]:Reset()
-    self.ButtonRenderers[2]:Reset()
 
     -- "Turn off texturing on the UI background"
     local texture = ww3dAssetManagerClass.GetInstance():GetTexture( "if_circle02.tga", mipCountTypeEnum.MIP_LEVELS_1 )
+    self.ButtonRenderers[0]:SetTexture( texture )
     self.ButtonRenderers[1]:SetTexture( texture )
-    self.ButtonRenderers[2]:SetTexture( texture )
 
     local height = 10.0
     local edgeWidth = 10.0
@@ -385,7 +386,7 @@ function INSTANCE:CreateComponentButton()
 
     -- Upper left
     STATIC.BlitSection(
-        self.ButtonRenderers[1],
+        self.ButtonRenderers[0],
         Vector( self.Rect.Left, self.Rect.Top ),
         Vector( left, top ),
         Vector( edgeWidth, height ),
@@ -394,7 +395,7 @@ function INSTANCE:CreateComponentButton()
 
     -- Upper right
     STATIC.BlitSection(
-        self.ButtonRenderers[1],
+        self.ButtonRenderers[0],
         Vector( self.Rect.Right - edgeWidth, self.Rect.Top ),
         Vector( right - edgeWidth, top ),
         Vector( edgeWidth, height ),
@@ -403,7 +404,7 @@ function INSTANCE:CreateComponentButton()
 
     -- Lower left
     STATIC.BlitSection(
-        self.ButtonRenderers[1],
+        self.ButtonRenderers[0],
         Vector( self.Rect.Left, self.Rect.Bottom - height ),
         Vector( left, bottom - height ),
         Vector( edgeWidth, height ),
@@ -412,7 +413,7 @@ function INSTANCE:CreateComponentButton()
 
     -- Lower right
     STATIC.BlitSection(
-        self.ButtonRenderers[1],
+        self.ButtonRenderers[0],
         Vector( self.Rect.Right - edgeWidth, self.Rect.Bottom - height ),
         Vector( right - edgeWidth, bottom - height ),
         Vector( edgeWidth, height ),
@@ -429,8 +430,8 @@ function INSTANCE:CreateComponentButton()
     while remainingWidth > 0 do
         horizontalSize.x = math.min( remainingWidth, horizontalSize.x )
 
-        STATIC.BlitSection( self.ButtonRenderers[1], Vector( xPos, self.Rect.Top ), horizontalTopPos, horizontalSize, textureDimensions )
-        STATIC.BlitSection( self.ButtonRenderers[1], Vector( xPos, self.Rect.Bottom - height ), horizontalBottomPos, horizontalSize, textureDimensions )
+        STATIC.BlitSection( self.ButtonRenderers[0], Vector( xPos, self.Rect.Top ), horizontalTopPos, horizontalSize, textureDimensions )
+        STATIC.BlitSection( self.ButtonRenderers[0], Vector( xPos, self.Rect.Bottom - height ), horizontalBottomPos, horizontalSize, textureDimensions )
 
         xPos = xPos + horizontalSize.x
         remainingWidth = remainingWidth - horizontalSize.x
@@ -446,9 +447,9 @@ function INSTANCE:CreateComponentButton()
     while remainingHeight > 0 do
         verticalSize.y = math.min( remainingHeight, verticalSize.y )
 
-        STATIC.BlitSection( self.ButtonRenderers[1], Vector( self.Rect.Left, yPos ), verticalLeftPos, verticalSize, textureDimensions )
+        STATIC.BlitSection( self.ButtonRenderers[0], Vector( self.Rect.Left, yPos ), verticalLeftPos, verticalSize, textureDimensions )
 
-        STATIC.BlitSection( self.ButtonRenderers[1], Vector( self.Rect.Right - edgeWidth, yPos ), verticalRightPos, verticalSize, textureDimensions )
+        STATIC.BlitSection( self.ButtonRenderers[0], Vector( self.Rect.Right - edgeWidth, yPos ), verticalRightPos, verticalSize, textureDimensions )
 
         yPos = yPos + verticalSize.y
         remainingHeight = remainingHeight - verticalSize.y
@@ -460,13 +461,13 @@ function INSTANCE:CreateComponentButton()
     hilightRect.Bottom = hilightRect.Bottom + 1.0
     local uvRect = rectClass.New( STATIC.HILIGHT_UVS )
     uvRect:InverseScaleVector( Vector( 256.0, 256.0 ) )
-    self.ButtonRenderers[2]:AddQuad( hilightRect, uvRect )
+    self.ButtonRenderers[1]:AddQuad( hilightRect, uvRect )
 
-    local shader = self.ButtonRenderers[1]:GetShader()
+    local shader = self.ButtonRenderers[0]:GetShader()
     shader:SetDstBlendFunc( dstBlendFuncEnum.One )
     shader:SetSrcBlendFunc( srcBlendFuncEnum.One )
 
-    shader = self.ButtonRenderers[2]:GetShader()
+    shader = self.ButtonRenderers[1]:GetShader()
     shader:SetDstBlendFunc( dstBlendFuncEnum.One )
     shader:SetSrcBlendFunc( srcBlendFuncEnum.One )
 end
@@ -527,13 +528,16 @@ function INSTANCE:UpdatePulse( isMouseOver )
     end
 
     -- "Update the color vector arrays"
-    local colorArray = self.ButtonRenderers[1]:GetColorArray()
+    local colorArray = self.ButtonRenderers[0]:GetColorArray()
     for index = 1, #colorArray do
         colorArray[index] = color
     end
 
-    local colorArray2 = self.ButtonRenderers[2]:GetColorArray()
+    local colorArray2 = self.ButtonRenderers[1]:GetColorArray()
     for index = 1, #colorArray2 do
         colorArray2[index] = color
     end
+
+    self.ButtonRenderers[0]:SetDirty()
+    self.ButtonRenderers[1]:SetDirty()
 end
