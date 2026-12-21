@@ -37,6 +37,21 @@ INSTANCE.IsGameData = true
 
 	--- @type RadarManagerClass
 	local radarManagerClass = CNC.Import( "code/combat/radar.lua" )
+
+	--- @type GameModeManagerClass
+	local gameModeManagerClass = CNC.Import( "code/commando/game-mode-manager.lua" )
+
+	--- @type DialogManagerClass
+	local dialogManagerClass = CNC.Import( "code/wwui/dialog-manager.lua" )
+
+	--- @type GameTypeClass
+	local gameTypeClass = CNC.Import( "code/combat/game-type.lua" )
+
+	--- @type WWAudioClass
+	local wWAudioClass = CNC.Import( "code/wwaudio/ww-audio.lua" )
+
+	--- @type Matrix3dClass
+	local matrix3dClass = CNC.Import( "code/wwmath/matrix3d.lua" )
 --#endregion
 
 --#region Imported Enums
@@ -147,7 +162,7 @@ end
 --- @field IsTeamChangingAllowed any
 --- @field IsPassworded any
 --- @field IsFreeWeapons any
---- @field IsLaddered any
+--- @field IsLaddered boolean
 --- @field IsClanGame any
 --- @field IsClientTrusted any
 --- @field RemixTeams any
