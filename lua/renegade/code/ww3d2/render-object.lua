@@ -747,15 +747,17 @@ function INSTANCE:Scale()
 end
 
 function INSTANCE:GetSortLevel()
-    typecheck.NotImplementedError()
+    return 0 -- "SORT_LEVEL_NONE"
 end
 
-function INSTANCE:SetSortLevel()
-    typecheck.NotImplementedError()
+--- @param level integer
+function INSTANCE:SetSortLevel( level )
+    -- Empty in the original code.
 end
 
+--- @return boolean
 function INSTANCE:IsReallyVisible()
-    typecheck.NotImplementedError()
+    return ( bit.band( self.Bits, STATIC.IS_REALLY_VISIBLE ) == STATIC.IS_REALLY_VISIBLE )
 end
 
 --- @return boolean
@@ -765,23 +767,35 @@ end
 
 --- @return boolean
 function INSTANCE:IsVisible()
-    typecheck.NotImplementedError()
+    return tobool( bit.band( self.Bits, STATIC.IS_VISIBLE ) )
 end
 
-function INSTANCE:SetVisible()
-    typecheck.NotImplementedError()
+--- @param onOff boolean
+function INSTANCE:SetVisible( onOff )
+    if onOff then
+        self.Bits = bit.bor( self.Bits, STATIC.IS_VISIBLE )
+    else
+        self.Bits = bit.band( self.Bits, bit.bnot( STATIC.IS_VISIBLE ) )
+    end
 end
 
+--- @return boolean
 function INSTANCE:IsHidden()
-    typecheck.NotImplementedError()
+    return not tobool( bit.band( self.Bits, STATIC.IS_NOT_HIDDEN ) )
 end
 
-function INSTANCE:SetHidden()
-    typecheck.NotImplementedError()
+--- @param onOff boolean
+function INSTANCE:SetHidden( onOff )
+    if onOff then
+        self.Bits = bit.band( self.Bits, bit.bnot( STATIC.IS_NOT_HIDDEN ) )
+    else
+        self.Bits = bit.bor( self.Bits, STATIC.IS_NOT_HIDDEN )
+    end
 end
 
+--- @return boolean
 function INSTANCE:IsAnimationHidden()
-    typecheck.NotImplementedError()
+    return not tobool( bit.band( self.Bits, STATIC.IS_NOT_ANIMATION_HIDDEN ) )
 end
 
 --- @param isHidden boolean
