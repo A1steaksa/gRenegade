@@ -99,6 +99,8 @@ end
 
 local math_remap = math.Remap
 
+--- @class Render2dInstance
+
 --- Constructs a new Render2DInstance object
 --- @param material IMaterial?
 function INSTANCE:Renegade_Render2d( material )
@@ -337,7 +339,7 @@ function INSTANCE:AddQuad( ... )
     --- @type RectInstance
     local _rect
 
-    local uvs = robustclass.New( "Renegade_Rect", 0, 0, 1, 1 )
+    local uvs = rectClass.New( 0, 0, 1, 1 )
     local color = Color( 255, 255, 255, 255 )
 
     typecheck.AssertArgType( INSTANCE.Class, 1, firstArg, { "Vector", "RectInstance" } )
