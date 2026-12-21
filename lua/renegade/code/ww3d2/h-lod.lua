@@ -399,8 +399,18 @@ function INSTANCE:SetPosition( pos )
 	self:SetSubObjectTransformsDirty( true )
 end
 
-function INSTANCE:NotifyAdded()
-	typecheck.NotImplementedError()
+--- "Callback notifies subobjs that they were added"
+--- @param scene SceneInstance
+function INSTANCE:NotifyAdded( scene )
+	renderObjectClass.Instance.NotifyAdded( self, scene )
+
+	for i = 1, #self.Lod[self.CurrentLod] do
+		self.Lod[self.CurrentLod][i].Model:NotifyAdded( scene )
+	end
+
+	for i = 1, #self.AdditionalModels do
+		self.AdditionalModels[i].Model:NotifyAdded( scene )
+	end
 end
 
 function INSTANCE:NotifyRemoved()
