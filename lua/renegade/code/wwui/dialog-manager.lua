@@ -35,17 +35,17 @@ local isHotload = not table.IsEmpty( STATIC )
 --- @field TestArrayMaxCount integer
 --- @field IsFirstRender boolean
 --- @field IsInMenuMode boolean
---- @field ActiveDialog DialogBaseInstance
---- @field InputCapture DialogControlInstance
---- @field FocusControl DialogControlInstance
+--- @field ActiveDialog DialogBaseInstance?
+--- @field InputCapture DialogControlInstance?
+--- @field FocusControl DialogControlInstance?
 --- @field Input RenegadeUIInputInstance
---- @field Transition DialogTransitionInstance
---- @field PendingActiveDialog DialogBaseInstance
---- @field TransitionDialog DialogBaseInstance
---- @field CurrTime integer
+--- @field Transition DialogTransitionInstance?
+--- @field PendingActiveDialog DialogBaseInstance?
+--- @field TransitionDialog DialogBaseInstance?
+--- @field CurrentTime integer
 --- @field LastFrameTime integer
 --- @field LastMousePos Vector
---- @field LastMouseButtonState boolean
+--- @field LastMouseButtonState boolean[]
 --- @field IsFlushing boolean
 --- @field MIMEMessage ToolTipInstance
 --- @field MIMEMessageTime integer
@@ -55,7 +55,7 @@ STATIC.IsInMenuMode = false
 STATIC.CurrTime = 0
 STATIC.LastFrameTime = 0
 STATIC.LastMousePos = Vector( 0, 0, 0 )
-STATIC.LastMouseButtonState = false
+STATIC.LastMouseButtonState = {}
 STATIC.IsFlushing = false
 STATIC.MIMEMessageTime = 0
 
