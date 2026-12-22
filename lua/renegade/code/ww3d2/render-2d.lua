@@ -19,6 +19,9 @@ STATIC.Instance = INSTANCE
 INSTANCE.Static = STATIC
 INSTANCE.IsRender2d = true
 
+--#region Exported Enums
+--#endregion
+
 --#region Imports
 
     --- @type RectClass
@@ -31,6 +34,8 @@ INSTANCE.IsRender2d = true
     local shaderClass = CNC.Import( "code/ww3d2/shader.lua" )
 --#endregion
 
+--#region Imported Enums
+--#endregion
 
 --[[ Static Functions and Variables ]] do
 
@@ -92,7 +97,7 @@ INSTANCE.IsRender2d = true
     end
 
     -- Force the screen resolution rect to be rebuilt whenever the resolution changes
-    hook.Add( "OnScreenSizeChanged", "A1_Renegade_Render2d_ResolutionChanged", function ()
+    hook.Add( "OnScreenSizeChanged", "A1_Renegade_Render2d_ResolutionChanged", function()
         STATIC.ScreenResolution = nil
     end )
 end
@@ -816,7 +821,7 @@ function INSTANCE:InternalAddQuadHorizontalColors( leftColor, rightColor )
     self.Colors[#self.Colors + 1] = leftColor
     self.Colors[#self.Colors + 1] = rightColor
 end
-    
+
 --- Updates the biased coordinate offsets based on if ScreenUvBias is enabled
 --- @protected
 function INSTANCE:UpdateBias()
