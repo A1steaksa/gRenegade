@@ -63,7 +63,7 @@ STATIC.MIMEMessageTime = 0
 -- They probably shouldn't be initialized here, but I'm not sure where they should be initialized.
 STATIC.GameWasInFocus = false
 STATIC.TestArrayMaxCount = 0
-STATIC.DialogList = {}
+STATIC.DialogList = STATIC.DialogList or {}
 
 
 --[[ Library Management ]] do
@@ -195,7 +195,7 @@ end
 
             -- Omitting adding a reference count / refcount
 
-            if dialog:IsActive() and dialog:AsChildDialogClass() ~= nil then
+            if dialog:IsActive() and dialog:AsChildDialogClass() == nil then
                 dialog:OnFrameUpdate()
             end
 
@@ -206,7 +206,7 @@ end
         end
 
         -- "Return from 'dialog' mode if the ESC key has been let up..."
-        if STATIC.IsInMenuMode and #STATIC.DialogList == 0 and input.IsKeyDown( KEY_ESCAPE ) then
+        if STATIC.IsInMenuMode and #STATIC.DialogList == 0 and input.WasKeyReleased( KEY_ESCAPE ) then
             STATIC.IsInMenuMode = false
             STATIC.Input:ExitMenuMode()
         end
