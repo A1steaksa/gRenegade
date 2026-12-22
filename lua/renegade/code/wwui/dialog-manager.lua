@@ -52,7 +52,7 @@ local isHotload = not table.IsEmpty( STATIC )
 
 STATIC.IsFirstRender = false
 STATIC.IsInMenuMode = false
-STATIC.CurrTime = 0
+STATIC.CurrentTime = 0
 STATIC.LastFrameTime = 0
 STATIC.LastMousePos = Vector( 0, 0, 0 )
 STATIC.LastMouseButtonState = {}
@@ -166,9 +166,9 @@ end
 
     function STATIC.OnFrameUpdate()
         -- Update the timing
-        local oldTime = STATIC.CurrTime
-        STATIC.CurrTime = CurTime()
-        STATIC.LastFrameTime = STATIC.CurrTime - oldTime
+        local oldTime = STATIC.CurrentTime
+        STATIC.CurrentTime = CurTime()
+        STATIC.LastFrameTime = STATIC.CurrentTime - oldTime
 
         local dialogList = STATIC.DialogList
 
