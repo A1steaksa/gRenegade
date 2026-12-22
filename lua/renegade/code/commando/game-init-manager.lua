@@ -97,8 +97,6 @@ local isHotload = not table.IsEmpty( STATIC )
         -- "Start either the client or server (or both) depending on which mode we are in."
         STATIC.StartClientServer()
 
-        -- Omitted code here
-
         -- "Deactivate the menu system"
         gameModeManagerClass.Find( "Menu" ):Deactivate()
 
@@ -108,7 +106,23 @@ local isHotload = not table.IsEmpty( STATIC )
         -- "Load the level"
         combat:LoadLevel()
 
-        -- Omitted more code here
+        -- "Let the LAN or WOL interface know we are starting a game"
+        -- Omitted alerting LAN or WOL interface
+
+        -- "Reset some rendering data"
+        -- physicsSceneClass.GetInstance():ReleaseProjectorResources()
+
+        -- "Prevent the first couple frames from rendering, so that all textures get cached."
+        gameModeManagerClass.HideRenderedFrames( 2 )
+
+        -- "Send team/player information to the server (if necessary)"
+        -- STATIC.TransmitPlayerData( teamChoice, clanId )
+
+        -- "Set the auto restart flag if required"
+        -- Omitted auto restart flag setup
+
+        -- "Listen for server control messages"
+        -- gameSideServerControlClass.Init()
     end
 
 
