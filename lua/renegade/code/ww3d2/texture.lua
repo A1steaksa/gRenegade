@@ -228,11 +228,55 @@ INSTANCE.IsTexture = true
 
 				local noLod = bit.band( textureInfo.Attributes, w3dFileIds.W3DTEXTURE_NO_LOD ) == w3dFileIds.W3DTEXTURE_NO_LOD
 
-				typecheck.NotImplementedError()
-			else
-				newTexture = ww3dAssetManagerClass.GetInstance():GetTexture( name )
-			end
-		end
+                if noLod then
+                    mipCount = mipCountTypeEnum.MIP_LEVELS_1
+                else
+                    local mipFlag = bit.band( textureInfo.Attributes, w3dFileIds.W3DTEXTURE_MIP_LEVELS_MASK )
+                    if mipFlag == w3dFileIds.W3DTEXTURE_MIP_LEVELS_ALL then
+                        mipCount = mipCountTypeEnum.MIP_LEVELS_ALL
+                    elseif mipFlag == w3dFileIds.W3DTEXTURE_MIP_LEVELS_2 then
+                        mipCount = mipCountTypeEnum.MIP_LEVELS_2
+                    elseif mipFlag == w3dFileIds.W3DTEXTURE_MIP_LEVELS_3 then
+                        mipCount = mipCountTypeEnum.MIP_LEVELS_3
+                    elseif mipFlag == w3dFileIds.W3DTEXTURE_MIP_LEVELS_4 then
+                        mipCount = mipCountTypeEnum.MIP_LEVELS_4
+                    else
+                        assert( false )
+                        mipCount = mipCountTypeEnum.MIP_LEVELS_ALL
+                    end
+                end
+
+                local format = wW3dFormatEnum.WW3D_FORMAT_UNKNOWN
+
+                local formatFlag = bit.band( textureInfo.Attributes, w3dFileIds.W3DTEXTURE_TYPE_MASK )
+                if formatFlag == w3dFileIds.W3DTEXTURE_TYPE_COLORMAP then
+                    -- "Do nothing"
+                elseif formatFlag == w3dFileIds.W3DTEXTURE_TYPE_COLORMAP then
+                    -- "No mipmaps to bumpmap for now"
+                    mipCount = mipCountTypeEnum.MIP_LEVELS_1
+
+                    -- omitting DX8 wrapper capabilities checks
+                else
+                    assert( false )
+                end
+
+                newTexture = ww3dAssetManagerClass.GetInstance():GetTexture( name, mipCount, format )
+                assert( newTexture ~= nil )
+
+                if noLod then
+                    newTexture:SetMipMapping( filterTypeEnum.FILTER_TYPE_NONE )
+                end
+
+                local uClamp = ( bit.band( textureInfo.Attributes, w3dFileIds.W3DTEXTURE_CLAMP_U ) ~= 0 )
+                newTexture:SetUAddressMode( uClamp and textureAddressModeEnum.TEXTURE_ADDRESS_CLAMP or textureAddressModeEnum.TEXTURE_ADDRESS_REPEAT )
+                local vClamp = ( bit.band( textureInfo.Attributes, w3dFileIds.W3DTEXTURE_CLAMP_V ) ~= 0 )
+                newTexture:SetVAddressMode( vClamp and textureAddressModeEnum.TEXTURE_ADDRESS_CLAMP or textureAddressModeEnum.TEXTURE_ADDRESS_REPEAT )
+            else
+                newTexture = ww3dAssetManagerClass.GetInstance():GetTexture( name )
+            end
+
+            assert( newTexture )
+        end
 
 		--- "Return a pointer to the new texture"
 		return newTexture
@@ -555,7 +599,22 @@ function INSTANCE:IsProcedural()
 end
 
 function INSTANCE:Invalidate()
-	typecheck.NotImplementedError()
+    if self.TextureLoadTask then
+        return
+    end
+
+    if self.ThumbnailLoadTask then
+        return
+    end
+
+    -- "Don't invalidate procedural textures"
+    if self._IsProcedural then
+        return
+    end
+
+    self.Initialized = false
+
+    self.LastAccessed = wW3dClass.GetSyncTime()
 end
 
 --- @return IMaterial?
