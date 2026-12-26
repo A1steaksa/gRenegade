@@ -280,11 +280,25 @@ Brief description
 
 </details>
 
-## AI Disclosure
+## A note on AI
+I started (and continue) this project not because I want the final product but because I want to personally engage more deeply with a game that has been extremely influential to me and helped to create some of my fondest and most formative childhood memories.
 
-It is generally my goal to use AI as little as I reasonably can and to write as much of the project's "core" code myself as I am able to.
+It would entirely defeat that purpose to simply have an AI write it for me.
 
-This project has made use of AI tools in the following ways:  
+With that said, I **cannot** honestly claim that this project was created completely without the use of AI.
+What I **can** claim is that AI use has been limited to the periphery of the project and is not a core part of my daily workflow.
+It is generally my goal to use AI as little as I can in this project.
 
-* Microsoft Copilot has been used to provide clarification on C++ syntax and behavior when I am unable to find those answers using traditional web searching.
-* Anthropic's Claude has been used to correct a series of subtle inheritance-related errors within the RobustClass library only after I spent several days attempting (and failing) to solve the problem myself.
+### AI Usage Disclosure
+* Microsoft Copilot was used to help find information about difficult-to-search-for C++ syntax and to explain the occassional hard-to-follow snippets of C+
+  * The frequency of this has decreased over the life of the project as I've become more and more familiar with C++'s syntax
+* Anthropic's Claude was used to patch RobustClass to support multi-inheritance and deep inheritance
+    * RobustClass was advertised as already supporting these things, but apparently only in simple situations
+    * The original author appears to have lost interest in supporting the project
+    * I tried myself for several days to find and fix these problems but made little headway
+    * I hate the way Lua makes you do classes and making a class system was the one major underlying part of the project I really, really didn't want to do myself so I was really hoping that I would be able to use this existing library that was built specifically to mimic C++'s class system
+    * I actually wrote my own class system by hand from scratch after running into these issues with the intention of migrating my existing code to it.  After more-or-less finishing that class system I realized that the benefits of it didn't really outweigh the significant effort it would take to migrate all of the existing code to it, so that class system wasn't used
+* Meta's Muse Glimmer 1.5, running locally, was used to identify the root cause of a problem with inheritance that I've been struggling to understand for over a week now
+  * I can't move forward until this bug is resolved and it's completely draining my will to work on the project
+  * At time of writing I haven't done this yet.  I pray it can find the issue.
+
